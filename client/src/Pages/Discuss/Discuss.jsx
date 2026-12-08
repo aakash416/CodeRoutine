@@ -87,13 +87,16 @@ const Discuss = () => {
   };
 
   const handleCreatePostSuccess = () => {
+    setSearchTerm("");
+    setDebouncedSearch("");
+    setPage(0);
     dispatch(
       fetchDiscussions({
-        page: page + 1,
+        page: 1,
         limit: rowsPerPage,
         sortBy,
         order,
-        searchTerm: debouncedSearch,
+        searchTerm: "",
       })
     );
   };
@@ -326,7 +329,7 @@ const Discuss = () => {
             </Stack>
           </Stack>
 
-          {error && !loading && (
+          {error && !fetching && (
             <Alert severity="error" sx={{ mb: 2 }}>
               {typeof error === "string"
                 ? error
@@ -392,7 +395,7 @@ const Discuss = () => {
             </Paper>
           )}
 
-          {!loading && count > 0 && (
+          {!fetching && count > 0 && (
             <Paper
               elevation={0}
               sx={{
