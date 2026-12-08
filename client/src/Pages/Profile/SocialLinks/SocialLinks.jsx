@@ -24,45 +24,59 @@ import SendIcon from "@mui/icons-material/Send";
 import { useDispatch } from "react-redux";
 import { addOrUpdateSocialLinks } from "../../../features/profile/profileActions";
 
+const normalizeSocialLinks = (links = {}) => ({
+  linkedin: links.linkedin ?? "",
+  github: links.github ?? "",
+  x: links.x ?? "",
+  blog: links.blog ?? "",
+  portfolio: links.portfolio ?? "",
+  additional: Array.isArray(links.additional) ? links.additional : [],
+});
+
 const SocialLinks = (props) => {
-  const [urls, setUrls] = useState(
-    props?.userProfile?.socialLinks || {
-      linkedin: "",
-      github: "",
-      x: "",
-      blog: "",
-      portfolio: "",
-      additional: [],
-    }
+  const [urls, setUrls] = useState(() =>
+    normalizeSocialLinks(props?.userProfile?.socialLinks)
   );
   const [openDialog, setOpenDialog] = useState(false);
-  const [tempUrls, setTempUrls] = useState({ ...urls });
+  const [tempUrls, setTempUrls] = useState(() => normalizeSocialLinks(urls));
   const { userData } = ContextStore();
   const dispatch = useDispatch();
 
   const handleOpenDialog = () => {
+    setTempUrls(normalizeSocialLinks(urls));
     setOpenDialog(true);
   };
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
+    setTempUrls(normalizeSocialLinks(urls));
   };
 
   const handleSaveLinks = async () => {
-    dispatch(addOrUpdateSocialLinks(tempUrls));
+    try {
+      const savedLinks = await dispatch(
+        addOrUpdateSocialLinks(tempUrls)
+      ).unwrap();
+      const normalizedLinks = normalizeSocialLinks(savedLinks);
+      setUrls(normalizedLinks);
+      setTempUrls(normalizedLinks);
+      setOpenDialog(false);
+    } catch {
+      // Keep the editor open so the user can correct or retry a failed save.
+    }
   };
 
   const handleAdd = () => {
     setTempUrls((prevTempUrls) => ({
       ...prevTempUrls,
-      additional: [...prevTempUrls.additional, ""],
+      additional: [...(prevTempUrls.additional ?? []), ""],
     }));
   };
 
   const handleUrlChange = (e, name) => {
     if (typeof name === "number") {
       setTempUrls((prevTempUrls) => {
-        const newAdditional = [...prevTempUrls.additional];
+        const newAdditional = [...(prevTempUrls.additional ?? [])];
         newAdditional[name] = e.target.value;
         return { ...prevTempUrls, additional: newAdditional };
       });
@@ -76,7 +90,7 @@ const SocialLinks = (props) => {
 
   const handleDelete = (index) => () => {
     setTempUrls((prevTempUrls) => {
-      const newAdditional = prevTempUrls.additional.filter(
+      const newAdditional = (prevTempUrls.additional ?? []).filter(
         (_, i) => i !== index
       );
       return { ...prevTempUrls, additional: newAdditional };
@@ -243,7 +257,7 @@ const SocialLinks = (props) => {
               ),
             }}
           />
-          {tempUrls?.additional.map((url, index) => (
+          {(tempUrls?.additional ?? []).map((url, index) => (
             <Box display={"flex"} alignItems={"center"} key={index}>
               <TextField
                 margin="dense"
