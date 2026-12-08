@@ -19,15 +19,18 @@ import ForumRoundedIcon from "@mui/icons-material/ForumRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import SortRoundedIcon from "@mui/icons-material/SortRounded";
 import { useDispatch, useSelector } from "react-redux";
+import { ContextStore } from "../../Context/ContextStore";
+import IsLogin from "../../Component/IsLogin";
 import { fetchDiscussions } from "../../features/discuss/discussAction";
 import DiscussList from "./DiscussList";
 import NewPost from "./NewPost";
 
 const Discuss = () => {
   const dispatch = useDispatch();
+  const { userData } = ContextStore();
   const {
     discussions = [],
-    loading,
+    fetching,
     totalPages = 0,
     totalDiscussions = 0,
     error,
@@ -36,10 +39,12 @@ const Discuss = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [openDialog, setOpenDialog] = useState(false);
+  const [loginDialogOpen, setLoginDialogOpen] = useState(false);
   const [sortBy, setSortBy] = useState("createdAt");
   const [order, setOrder] = useState("desc");
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [loginMessage, setLoginMessage] = useState("");
 
   useEffect(() => {
     document.title = "CodeRoutine | Discussions";
@@ -64,6 +69,15 @@ const Discuss = () => {
       })
     );
   }, [dispatch, page, rowsPerPage, sortBy, order, debouncedSearch]);
+
+  const handleOpenDialog = () => {
+    if (!userData?._id) {
+      setLoginMessage("Sign in to start a discussion.");
+      setLoginDialogOpen(true);
+      return;
+    }
+    setOpenDialog(true);
+  };
 
   const handleSortChange = (event) => {
     const [nextSortBy, nextOrder] = event.target.value.split(":");
@@ -179,7 +193,7 @@ const Discuss = () => {
               </Typography>
             </Box>
             <Button
-              onClick={() => setOpenDialog(true)}
+              onClick={handleOpenDialog}
               variant="contained"
               startIcon={<AddCommentRoundedIcon />}
               sx={{
@@ -320,7 +334,7 @@ const Discuss = () => {
             </Alert>
           )}
 
-          {loading ? (
+          {fetching ? (
             <Stack spacing={1.5}>
               {Array.from({ length: 4 }).map((_, index) => (
                 <Paper key={index} elevation={0} sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 4, border: 1, borderColor: "divider" }}>
@@ -419,6 +433,11 @@ const Discuss = () => {
         handleCloseDialog={() => setOpenDialog(false)}
         setDiscussions={handleCreatePostSuccess}
         setOpenDialog={setOpenDialog}
+      />
+      <IsLogin
+        setLoginDialogOpen={setLoginDialogOpen}
+        loginDialogOpen={loginDialogOpen}
+        message={loginMessage}
       />
     </Box>
   );
