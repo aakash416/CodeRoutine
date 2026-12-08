@@ -13,25 +13,34 @@ import CopyRight from "./Component/CopyRight/CopyRight";
 import AppRoutes from "./routes/AppRoutes";
 import ScrollToTop from "./Component/ScrollToTop";
 import ScrollToTopButton from "./Component/ScrollToTopButton";
+import { useThemeContext } from "./Config/ThemeContext";
 
 TimeAgo.addDefaultLocale(en);
 TimeAgo.addLocale(ru);
 
-const App = () => {
+const ThemedAppContent = () => {
+  const { themeMode } = useThemeContext();
+
   return (
-    <GoogleOAuthProvider clientId={import.meta.env.VITE_Client_ID}>
-      <Store>
-        <BrowserRouter>
-          <NavBar />
-          <ToastContainer position="top-right" theme="light" />
+    <>
+      <NavBar />
+          <ToastContainer position="top-right" theme={themeMode} />
           <ScrollToTop />
           <ScrollToTopButton />
           <AppRoutes />
-          <CopyRight />
-        </BrowserRouter>
-      </Store>
-    </GoogleOAuthProvider>
+      <CopyRight />
+    </>
   );
 };
+
+const App = () => (
+  <GoogleOAuthProvider clientId={import.meta.env.VITE_Client_ID}>
+    <Store>
+      <BrowserRouter>
+        <ThemedAppContent />
+      </BrowserRouter>
+    </Store>
+  </GoogleOAuthProvider>
+);
 
 export default App;
