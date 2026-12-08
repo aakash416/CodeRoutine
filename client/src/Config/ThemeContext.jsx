@@ -27,15 +27,13 @@ export const ThemeContextProvider = ({ children }) => {
   const [themeMode, setThemeMode] = useState(getInitialThemeMode);
 
   const toggleTheme = () => {
-    setThemeMode((currentMode) => {
-      const nextMode = currentMode === "light" ? "dark" : "light";
-      try {
-        window.localStorage.setItem(STORAGE_KEY, nextMode);
-      } catch {
-        // Keep the selection for this session even if storage is unavailable.
-      }
-      return nextMode;
-    });
+    const nextMode = themeMode === "light" ? "dark" : "light";
+    setThemeMode(nextMode);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextMode);
+    } catch {
+      // Keep the selection for this session even if storage is unavailable.
+    }
   };
 
   const theme = useMemo(
