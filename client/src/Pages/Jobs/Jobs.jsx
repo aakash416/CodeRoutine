@@ -148,6 +148,7 @@ const Jobs = () => {
       }),
     [jobs, selectedTab, filters]
   );
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(filteredJobs.length / rowsPerPage) - 1));
 
   const handleResetFilters = () => {
     dispatch(setFilters(EMPTY_FILTERS));
@@ -335,14 +336,15 @@ const Jobs = () => {
               elevation={0}
               sx={{
                 p: { xs: 2, sm: 2.5 },
-                border: "1px solid #e4e9f2",
+                border: 1,
+                borderColor: "divider",
                 borderRadius: 3,
                 bgcolor: "background.paper",
               }}
             >
               <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
                 <Stack direction="row" spacing={1} alignItems="center">
-                  <TuneRoundedIcon sx={{ color: "#2456d7" }} />
+                  <TuneRoundedIcon color="primary" />
                   <Typography component="h2" variant="h6" sx={{ fontWeight: 800 }}>
                     Refine your search
                   </Typography>
@@ -363,7 +365,7 @@ const Jobs = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRoundedIcon fontSize="small" sx={{ color: "#8290a5" }} />
+                      <SearchRoundedIcon fontSize="small" color="action" />
                     </InputAdornment>
                   ),
                 }}
@@ -380,7 +382,7 @@ const Jobs = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <LocationOnRoundedIcon fontSize="small" sx={{ color: "#8290a5" }} />
+                      <LocationOnRoundedIcon fontSize="small" color="action" />
                     </InputAdornment>
                   ),
                 }}
@@ -543,12 +545,13 @@ const Jobs = () => {
                 sx={{
                   p: { xs: 3, sm: 5 },
                   textAlign: "center",
-                  border: "1px dashed #cbd5e1",
+                  border: "1px dashed",
+                  borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
                 }}
               >
-                <BusinessCenterRoundedIcon sx={{ color: "#8290a5", fontSize: 38 }} />
+                <BusinessCenterRoundedIcon color="action" sx={{ fontSize: 38 }} />
                 <Typography variant="h6" sx={{ mt: 1, fontWeight: 750 }}>
                   No roles match these filters
                 </Typography>
@@ -563,7 +566,7 @@ const Jobs = () => {
               <>
                 <Stack spacing={1.75}>
                   {filteredJobs
-                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                    .slice(currentPage * rowsPerPage, currentPage * rowsPerPage + rowsPerPage)
                     .map((job) => (
                       <JobCard key={job._id} job={job} />
                     ))}
@@ -573,7 +576,8 @@ const Jobs = () => {
                   sx={{
                     mt: 2,
                     overflow: "hidden",
-                    border: "1px solid #e4e9f2",
+                    border: 1,
+                borderColor: "divider",
                     borderRadius: 2,
                     bgcolor: "background.paper",
                   }}
@@ -583,7 +587,7 @@ const Jobs = () => {
                     component="div"
                     count={filteredJobs.length}
                     rowsPerPage={rowsPerPage}
-                    page={Math.min(page, Math.max(0, Math.ceil(filteredJobs.length / rowsPerPage) - 1))}
+                    page={currentPage}
                     onPageChange={handleChangePage}
                     onRowsPerPageChange={handleChangeRowsPerPage}
                     sx={{
