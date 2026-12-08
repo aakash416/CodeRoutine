@@ -247,7 +247,7 @@ const Problem = () => {
       component="main"
       sx={{
         minHeight: "calc(100vh - 64px)",
-        bgcolor: "#f5f7fb",
+        bgcolor: "background.default",
         pb: { xs: 3, lg: 2 },
       }}
     >
@@ -387,7 +387,7 @@ const Problem = () => {
             sx={{
               mb: 1.5,
               minHeight: 46,
-              bgcolor: "white",
+              bgcolor: "background.paper",
               border: "1px solid #e3e8f0",
               borderRadius: 2.5,
               "& .MuiTab-root": {
@@ -444,7 +444,7 @@ const Problem = () => {
                   overflow: "auto",
                   border: "1px solid #e0e6ef",
                   borderRadius: 3,
-                  bgcolor: "white",
+                  bgcolor: "background.paper",
                   boxShadow: "0 8px 28px rgba(25,42,70,.05)",
                 }}
               >
