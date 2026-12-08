@@ -81,6 +81,7 @@ export default function SignIn() {
   };
 
   return (
+    <>
       {isLoading && <Loading />}
       <Container component="main" maxWidth="xs" sx={{ minHeight: "100vh" }}>
         <CssBaseline />
@@ -200,5 +201,6 @@ export default function SignIn() {
           </Stack>
         </Box>
       </Container>
+    </>
   );
 }
