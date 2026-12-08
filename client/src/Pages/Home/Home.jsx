@@ -7,7 +7,6 @@ import {
   CardMedia,
   Chip,
   Container,
-  CssBaseline,
   Grid,
   InputAdornment,
   Paper,
@@ -68,7 +67,6 @@ function Home() {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default", color: "text.primary" }}>
-      <CssBaseline />
       <Box
         component="main"
         sx={{
@@ -309,7 +307,7 @@ function Home() {
                         display: "grid",
                         placeItems: "center",
                         borderRadius: 2,
-                        color: "#2456d7",
+                        color: "primary.main",
                         bgcolor: "#eaf0ff",
                       }}
                     >
@@ -342,9 +340,10 @@ function Home() {
                     display: "flex",
                     alignItems: "center",
                     gap: 1.75,
-                    border: "1px solid #e4e9f2",
+                    border: 1,
+                    borderColor: "divider",
                     borderRadius: 3,
-                    bgcolor: "rgba(255,255,255,.82)",
+                    bgcolor: "background.paper",
                   }}
                 >
                   <Box
@@ -355,8 +354,8 @@ function Home() {
                       display: "grid",
                       placeItems: "center",
                       borderRadius: 2.5,
-                      color: "#2456d7",
-                      bgcolor: "#edf2ff",
+                      color: "primary.main",
+                      bgcolor: "action.hover",
                     }}
                   >
                     {benefit.icon}
@@ -389,7 +388,7 @@ function Home() {
             <Box>
               <Typography
                 variant="overline"
-                sx={{ color: "#2456d7", fontWeight: 800, letterSpacing: ".14em" }}
+                sx={{ color: "primary.main", fontWeight: 800, letterSpacing: ".14em" }}
               >
                 PICK UP A NEW SKILL
               </Typography>
@@ -406,7 +405,7 @@ function Home() {
               >
                 Find your next learning path
               </Typography>
-              <Typography sx={{ mt: 1, color: "#63718a" }}>
+              <Typography sx={{ mt: 1, color: "text.secondary" }}>
                 Explore a topic, then make it part of your routine.
               </Typography>
             </Box>
@@ -417,7 +416,8 @@ function Home() {
               sx={{
                 width: { xs: "100%", md: 390 },
                 maxWidth: "100%",
-                border: "1px solid #dce3ee",
+                border: 1,
+                borderColor: "divider",
                 borderRadius: 3,
                 bgcolor: "background.paper",
               }}
@@ -432,7 +432,7 @@ function Home() {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRoundedIcon sx={{ color: "#7b879a" }} />
+                      <SearchRoundedIcon sx={{ color: "text.secondary" }} />
                     </InputAdornment>
                   ),
                 }}
@@ -464,7 +464,7 @@ function Home() {
                 }
                 color={searchQuery.toLowerCase() === topic.toLowerCase() ? "primary" : "default"}
                 variant={searchQuery.toLowerCase() === topic.toLowerCase() ? "filled" : "outlined"}
-                sx={{ bgcolor: searchQuery.toLowerCase() === topic.toLowerCase() ? undefined : "white" }}
+                sx={{ bgcolor: searchQuery.toLowerCase() === topic.toLowerCase() ? undefined : "background.paper" }}
               />
             ))}
             {searchQuery && (
@@ -487,17 +487,19 @@ function Home() {
                     overflow: "hidden",
                     color: "inherit",
                     textDecoration: "none",
-                    border: "1px solid #e4e9f2",
+                    border: 1,
+                    borderColor: "divider",
                     borderRadius: 3,
-                    boxShadow: "0 4px 16px rgba(24,42,72,.04)",
+                    boxShadow: "0 4px 16px rgba(0,0,0,.06)",
                     transition: "transform .2s ease, box-shadow .2s ease, border-color .2s ease",
                     "&:hover": {
                       transform: "translateY(-5px)",
-                      borderColor: "#b9caff",
-                      boxShadow: "0 18px 36px rgba(24,42,72,.12)",
+                      borderColor: "primary.main",
+                      boxShadow: "0 18px 36px rgba(0,0,0,.14)",
                     },
                     "&:focus-visible": {
-                      outline: "3px solid #2456d7",
+                      outline: "3px solid",
+                      outlineColor: "primary.main",
                       outlineOffset: 3,
                     },
                     "@media (prefers-reduced-motion: reduce)": {
@@ -517,7 +519,7 @@ function Home() {
                     }}
                   />
                   <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
-                    <Typography variant="overline" sx={{ color: "#2456d7", fontWeight: 800 }}>
+                    <Typography variant="overline" sx={{ color: "primary.main", fontWeight: 800 }}>
                       LEARNING PATH
                     </Typography>
                     <Typography component="h3" variant="h5" sx={{ mt: 0.5, fontWeight: 750 }}>
@@ -530,7 +532,7 @@ function Home() {
                       direction="row"
                       alignItems="center"
                       justifyContent="space-between"
-                      sx={{ mt: 2.5, color: "#2456d7", fontWeight: 700 }}
+                      sx={{ mt: 2.5, color: "primary.main", fontWeight: 700 }}
                     >
                       <Typography variant="body2" sx={{ fontWeight: 700 }}>
                         Explore courses
@@ -548,12 +550,13 @@ function Home() {
                   sx={{
                     p: { xs: 3, sm: 5 },
                     textAlign: "center",
-                    border: "1px dashed #cbd5e1",
+                    border: "1px dashed",
+                    borderColor: "divider",
                     borderRadius: 3,
                     bgcolor: "background.paper",
                   }}
                 >
-                  <SearchRoundedIcon sx={{ color: "#7b879a", fontSize: 36 }} />
+                  <SearchRoundedIcon sx={{ color: "text.secondary", fontSize: 36 }} />
                   <Typography variant="h6" sx={{ mt: 1, fontWeight: 700 }}>
                     No learning paths found
                   </Typography>
