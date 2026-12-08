@@ -168,8 +168,8 @@ const Jobs = () => {
       sx={{
         minHeight: "100vh",
         pb: { xs: 7, md: 10 },
-        bgcolor: "#f6f8fc",
-        color: "#152238",
+        bgcolor: "background.default",
+        color: "text.primary",
       }}
     >
       <Box
@@ -337,7 +337,7 @@ const Jobs = () => {
                 p: { xs: 2, sm: 2.5 },
                 border: "1px solid #e4e9f2",
                 borderRadius: 3,
-                bgcolor: "white",
+                bgcolor: "background.paper",
               }}
             >
               <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
@@ -545,7 +545,7 @@ const Jobs = () => {
                   textAlign: "center",
                   border: "1px dashed #cbd5e1",
                   borderRadius: 3,
-                  bgcolor: "white",
+                  bgcolor: "background.paper",
                 }}
               >
                 <BusinessCenterRoundedIcon sx={{ color: "#8290a5", fontSize: 38 }} />
@@ -575,7 +575,7 @@ const Jobs = () => {
                     overflow: "hidden",
                     border: "1px solid #e4e9f2",
                     borderRadius: 2,
-                    bgcolor: "white",
+                    bgcolor: "background.paper",
                   }}
                 >
                   <TablePagination

@@ -53,11 +53,11 @@ function Explore() {
       component="main"
       sx={{
         minHeight: "100vh",
-        bgcolor: "#f6f8fc",
-        color: "#152238",
+        bgcolor: "background.default",
+        color: "text.primary",
         pb: { xs: 7, md: 10 },
         background:
-          "radial-gradient(ellipse at 88% 7%, rgba(52, 129, 235, .1), transparent 26%), #f6f8fc",
+          "radial-gradient(ellipse at 88% 7%, rgba(52, 129, 235, .1), transparent 26%), var(--app-page-bg)",
       }}
     >
       <Box
@@ -267,7 +267,7 @@ function Explore() {
               maxWidth: "100%",
               border: "1px solid #dce3ee",
               borderRadius: 3,
-              bgcolor: "white",
+              bgcolor: "background.paper",
             }}
           >
             <TextField
@@ -330,7 +330,7 @@ function Explore() {
                   overflow: "hidden",
                   border: "1px solid #e4e9f2",
                   borderRadius: 3,
-                  bgcolor: "white",
+                  bgcolor: "background.paper",
                   boxShadow: "0 4px 16px rgba(24,42,72,.04)",
                   transition: "transform .2s ease, box-shadow .2s ease, border-color .2s ease",
                   "&:hover": {
@@ -443,7 +443,7 @@ function Explore() {
                   textAlign: "center",
                   border: "1px dashed #cbd5e1",
                   borderRadius: 3,
-                  bgcolor: "white",
+                  bgcolor: "background.paper",
                 }}
               >
                 <SearchRoundedIcon sx={{ color: "#7b879a", fontSize: 36 }} />

@@ -13,7 +13,6 @@ import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { toast } from "react-toastify";
 import codeRoutineLogo from "../../assets/logo.png";
 import { Avatar, IconButton, Skeleton } from "@mui/material";
@@ -22,8 +21,6 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { googleLogin, loginUser } from "../../Api/userApi";
 import { GoogleLogin } from "@react-oauth/google";
 import Loading from "./Loading";
-
-const defaultTheme = createTheme();
 
 const CombinedLink = React.forwardRef(function CombinedLink(props, ref) {
   return <RouterLink ref={ref} {...props} />;
@@ -84,7 +81,7 @@ export default function SignIn() {
   };
 
   return (
-    <ThemeProvider theme={defaultTheme}>
+    <>
       {isLoading && <Loading />}
       <Container component="main" maxWidth="xs" sx={{ minHeight: "100vh" }}>
         <CssBaseline />
@@ -204,6 +201,6 @@ export default function SignIn() {
           </Stack>
         </Box>
       </Container>
-    </ThemeProvider>
+    </>
   );
 }

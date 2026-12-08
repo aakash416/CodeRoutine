@@ -67,14 +67,14 @@ function Home() {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "#f6f8fc", color: "#152238" }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", color: "text.primary" }}>
       <CssBaseline />
       <Box
         component="main"
         sx={{
           overflow: "hidden",
           background:
-            "radial-gradient(ellipse at 82% 12%, rgba(43, 115, 255, 0.12), transparent 28%), #f6f8fc",
+            "radial-gradient(ellipse at 82% 12%, rgba(43, 115, 255, 0.12), transparent 28%), var(--app-page-bg)",
         }}
       >
         <Box
@@ -298,7 +298,7 @@ function Home() {
                       alignItems: "center",
                       borderRadius: 3,
                       color: "#16243a",
-                      bgcolor: "#fff",
+                      bgcolor: "background.paper",
                       boxShadow: "0 14px 35px rgba(4,13,27,.2)",
                     }}
                   >
@@ -419,7 +419,7 @@ function Home() {
                 maxWidth: "100%",
                 border: "1px solid #dce3ee",
                 borderRadius: 3,
-                bgcolor: "white",
+                bgcolor: "background.paper",
               }}
             >
               <TextField
@@ -550,7 +550,7 @@ function Home() {
                     textAlign: "center",
                     border: "1px dashed #cbd5e1",
                     borderRadius: 3,
-                    bgcolor: "white",
+                    bgcolor: "background.paper",
                   }}
                 >
                   <SearchRoundedIcon sx={{ color: "#7b879a", fontSize: 36 }} />
