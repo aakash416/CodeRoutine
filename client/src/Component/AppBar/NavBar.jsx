@@ -84,7 +84,7 @@ function NavBar() {
   };
 
   return (
-    <AppBar position="static" sx={{ backgroundColor: "#424242" }}>
+    <AppBar position="static" color="default" sx={{ bgcolor: "background.paper", color: "text.primary", borderBottom: 1, borderColor: "divider", boxShadow: "0 2px 12px rgba(18,30,54,.08)" }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <Avatar
@@ -209,7 +209,7 @@ function NavBar() {
                       onClick={handleOpenStoreMenu}
                       sx={{
                         my: 2,
-                        color: "white",
+                        color: "text.primary",
                         display: "flex",
                         alignItems: "center",
                       }}
@@ -304,6 +304,9 @@ function NavBar() {
                 )
               )}
           </Box>
+          <Box sx={{ display: "flex", alignItems: "center", mr: { xs: 0.5, md: 1 } }}>
+            <ThemeToggleButton />
+          </Box>
           {userData?.userName ? (
             <Box sx={{ flexGrow: 0 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -311,11 +314,10 @@ function NavBar() {
                   color="error"
                   variant="dot"
                   overlap="circular"
-                  sx={{ "& .MuiBadge-dot": { border: "2px solid white" } }}
+                  sx={{ "& .MuiBadge-dot": { border: "2px solid", borderColor: "background.paper" } }}
                 >
-                  <NotificationsIcon sx={{ color: "white" }} />
+                  <NotificationsIcon color="action" />
                 </Badge>
-                <ThemeToggleButton />
 
                 <Tooltip title="Profile">
                   <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
@@ -393,11 +395,11 @@ function NavBar() {
               <Typography
                 component={Link}
                 to={"/signup"}
-                sx={{ margin: "8px", color: "white", textDecoration: "none" }}
+                sx={{ margin: "8px", color: "text.primary", textDecoration: "none" }}
               >
                 SIGNUP
               </Typography>
-              <Typography sx={{ color: "white" }}>or</Typography>
+              <Typography sx={{ color: "text.secondary" }}>or</Typography>
               <Typography
                 component={Link}
                 to={"/login"}
