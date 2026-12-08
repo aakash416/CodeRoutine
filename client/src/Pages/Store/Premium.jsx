@@ -197,7 +197,7 @@ const Premium = () => {
                 component={RouterLink}
                 to="/courses"
                 variant="outlined"
-                endIcon={<ArrowDownwardRoundedIcon />}
+                endIcon={<ArrowForwardRoundedIcon />}
                 sx={{
                   minHeight: 46,
                   px: 2.25,
@@ -406,7 +406,9 @@ const Premium = () => {
           >
             Frequently asked questions
           </Typography>
-          {faqs.map((faq) => (
+          {faqs.map((faq, index) => {
+            const faqId = "premium-faq-" + index;
+            return (
             <Accordion
               key={faq.question}
               disableGutters
@@ -422,14 +424,14 @@ const Premium = () => {
             >
               <AccordionSummary
                 expandIcon={<ArrowDownwardRoundedIcon />}
-                aria-controls={faq.question + "-answer"}
-                id={faq.question + "-question"}
+                aria-controls={faqId + "-answer"}
+                id={faqId + "-question"}
                 sx={{ px: { xs: 2, sm: 2.5 }, fontWeight: 750 }}
               >
                 <Typography sx={{ fontWeight: 750 }}>{faq.question}</Typography>
               </AccordionSummary>
               <AccordionDetails
-                id={faq.question + "-answer"}
+                id={faqId + "-answer"}
                 sx={{ px: { xs: 2, sm: 2.5 }, pt: 0, color: "text.secondary", lineHeight: 1.7 }}
               >
                 {faq.answer}
@@ -450,7 +452,8 @@ const Premium = () => {
                 )}
               </AccordionDetails>
             </Accordion>
-          ))}
+            );
+          })}
         </Box>
       </Container>
 
