@@ -7,12 +7,16 @@
 html {
   color-scheme: light;
   --scrollbar-track: #eef1f6;
+  --app-page-bg: #f6f8fc;
+  --app-surface: #ffffff;
   --scrollbar-thumb: #a8afbd;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
   --scrollbar-track: #151e2d;
+  --app-page-bg: #0d1320;
+  --app-surface: #151e2d;
   --scrollbar-thumb: #56647a;
 }
 
