@@ -46,10 +46,12 @@ CodeRoutine is a full-stack web application built using the MERN stack (MongoDB,
    - `ORIGIN`: http://localhost:5173
    - `MONGODB_URL`: MongoDB connection string.
    - `JWT_SECRET`: Secret key for JWT tokens.
+   - `GOOGLE_CLIENT_ID`: Google OAuth web client ID used to verify sign-in credentials.
    - `PORT`: The port on which the server will run (default: 5000).
 
 5. **Create a `.env` file in the client directory and configure environment variables**:
    - `VITE_API_URL`: http://localhost:8000
+   - `VITE_Client_ID`: The same Google OAuth web client ID configured as `GOOGLE_CLIENT_ID` on the server.
 
 6. **Run the development servers**:
 

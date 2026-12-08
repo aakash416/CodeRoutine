@@ -1,8 +1,9 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
+import { getStoredUser } from "./getStoredUser";
 
 const isAdminAuthenticated = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = getStoredUser();
   return user && user.role === "admin";
 };
 

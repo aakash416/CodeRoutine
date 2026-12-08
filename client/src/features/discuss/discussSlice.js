@@ -1,5 +1,6 @@
 // src/store/slices/discussSlice.js
 import { createSlice } from "@reduxjs/toolkit";
+import { getStoredUser } from "../../Config/getStoredUser";
 import {
     addLikeOrRemoveLike,
     createDiscuss,
@@ -130,10 +131,14 @@ const discussSlice = createSlice({
             })
             .addCase(addLikeOrRemoveLike.fulfilled, (state, action) => {
                 state.loading = false;
+                const userId = getStoredUser()?._id;
+                if (!userId) {
+                    state.error = "Please sign in to like this discussion.";
+                    return;
+                }
                 // Update the discussion with the new like count
                 state.discussions = state.discussions.map((discussion) => {
                     if (discussion._id === action.payload._id) {
-                        const userId = JSON.parse(localStorage.getItem("user"))._id;
                         const userHasLiked = discussion.likes.includes(userId);
                         if (!userHasLiked) {
                             // Add the like
@@ -250,6 +255,11 @@ const discussSlice = createSlice({
             // Fulfilled state
             .addCase(addLikeOrRemoveLikeComment.fulfilled, (state, action) => {
                 state.loading = false;
+                const userId = getStoredUser()?._id;
+                if (!userId) {
+                    state.error = "Please sign in to like this comment.";
+                    return;
+                }
 
                 state.discussions = state.discussions.map((discussion) => {
                     if (discussion._id === action.payload.topicId) {
@@ -257,7 +267,6 @@ const discussSlice = createSlice({
                             ...discussion,
                             comments: discussion.comments.map((comment) => {
                                 if (comment._id === action.payload.commentId) {
-                                    const userId = JSON.parse(localStorage.getItem("user"))._id;
                                     const userHasLiked = comment.likes.includes(userId);
                                     if (!userHasLiked) {
                                         // Add the like
@@ -322,6 +331,11 @@ const discussSlice = createSlice({
             })
             .addCase(addLikeOrRemoveLikeReply.fulfilled, (state, action) => {
                 state.loading = false;
+                const userId = getStoredUser()?._id;
+                if (!userId) {
+                    state.error = "Please sign in to like this reply.";
+                    return;
+                }
                 state.discussions = state.discussions.map((discussion) => {
                     if (discussion._id === action.payload.topicId) {
                         return {
@@ -332,9 +346,6 @@ const discussSlice = createSlice({
                                         ...comment,
                                         replies: comment.replies.map((reply) => {
                                             if (reply._id === action.payload.replyId) {
-                                                const userId = JSON.parse(
-                                                    localStorage.getItem("user")
-                                                )._id;
                                                 const userHasLiked = reply.likes.includes(userId);
                                                 if (!userHasLiked) {
                                                     // Add the like

@@ -1,14 +1,20 @@
 import bcryptjs from "bcryptjs";
 import jwt from "jsonwebtoken";
 import user from "../Model/userModel.js";
-import { jwtDecode } from "jwt-decode";
+import { OAuth2Client } from "google-auth-library";
+
+const googleOAuthClient = new OAuth2Client();
 export const userRegister = async (req, res) => {
   try {
     const { userName, password, confirmPassword, email } = req.body;
     if (!userName || !password || !confirmPassword || !email) {
       return res.status(400).json({ message: "All fields are required" });
     }
-    const existingUser = await user.findOne({ $or: [{ userName }, { email }] });
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await user.findOne({ $or: [{ userName }, { email: normalizedEmail }] });
     if (existingUser) {
       const field = existingUser.userName === userName ? "userName" : "email";
       return res.status(409).json({ message: `This ${field} already exists` });
@@ -21,10 +27,16 @@ export const userRegister = async (req, res) => {
     const passwordHash = await bcryptjs.hash(password, 10);
     const newUser = await user.create({
       userName,
-      email,
+      email: normalizedEmail,
       password: passwordHash,
     });
-    return res.status(201).json({ newUser, message: "Welcome to CodeRoutine" });
+    const userData = {
+      _id: newUser._id,
+      userName: newUser.userName,
+      email: newUser.email,
+      role: newUser.role,
+    };
+    return res.status(201).json({ user: userData, message: "Welcome to CodeRoutine" });
   } catch (error) {
     console.log(error);
     return res.status(500).json({ message: "Something went wrong" });
@@ -35,11 +47,13 @@ export const userLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!normalizedEmail || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const existingUser = await user.findOne({ email });
+    const existingUser = await user.findOne({ email: normalizedEmail });
     if (!existingUser) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
@@ -75,14 +89,31 @@ export const googleLogin = async (req, res) => {
   try {
     const { credential } = req.body;
 
-    // Validate input
-    if (!credential) {
+    if (typeof credential !== "string" || !credential) {
       return res.status(400).json({ message: "Credential is required" });
     }
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      console.error("GOOGLE_CLIENT_ID is not configured");
+      return res.status(500).json({ message: "Google sign-in is not configured" });
+    }
 
-    // Verify the credential using jwt decode
-    const payload = jwtDecode(credential);
-    const { email, given_name, family_name, picture } = payload;
+    let payload;
+    try {
+      const ticket = await googleOAuthClient.verifyIdToken({
+        idToken: credential,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      payload = ticket.getPayload();
+    } catch {
+      return res.status(401).json({ message: "Google credential is invalid or expired" });
+    }
+
+    if (!payload?.email || payload.email_verified !== true) {
+      return res.status(401).json({ message: "Google account email is not verified" });
+    }
+
+    const { given_name, family_name, picture } = payload;
+    const email = payload.email.trim().toLowerCase();
     // Check if the user already exists
     const existingUser = await user.findOne({ email });
     if (existingUser) {
@@ -112,8 +143,8 @@ export const googleLogin = async (req, res) => {
       email,
       profile: {
         picture,
-        firstName: given_name,
-        lastName: family_name,
+        firstName: given_name || email.split("@")[0],
+        lastName: family_name || "User",
       },
       isGoogleLogin: true,
     });
