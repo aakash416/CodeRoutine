@@ -1,131 +1,251 @@
-import React, { useEffect, useMemo } from 'react';
-import { Box, Button, Paper, Typography, Chip, } from '@mui/material';
-import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
-import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import ArticleIcon from "@mui/icons-material/Article";
-import PsychologyIcon from '@mui/icons-material/Psychology';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import React from "react";
+import {
+  Box,
+  Button,
+  Chip,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import BusinessCenterRoundedIcon from "@mui/icons-material/BusinessCenterRounded";
+import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
+import CurrencyRupeeRoundedIcon from "@mui/icons-material/CurrencyRupeeRounded";
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import PsychologyRoundedIcon from "@mui/icons-material/PsychologyRounded";
+import WorkOutlineRoundedIcon from "@mui/icons-material/WorkOutlineRounded";
 import ReactTimeAgo from "react-time-ago";
-import { Link, useNavigate } from 'react-router-dom';
-import SaveJobBookMark from './components/SaveJobBookMark';
+import { Link } from "react-router-dom";
+import SaveJobBookMark from "./components/SaveJobBookMark";
 import ShareButtons from "../../Component/Shared/ShareButtons";
 
-const JobCard = ({ job, index }) => {
-    const navigate = useNavigate();
-    const jobExpiry = useMemo(() => {
-        const currentDate = new Date();
-        return new Date(job?.applicationDeadline) > currentDate;
-    }, [job?.applicationDeadline]);
+const formatDeadline = (deadline) => {
+  if (!deadline) return null;
+  const parsedDeadline = new Date(deadline);
+  return Number.isNaN(parsedDeadline.getTime()) ? null : parsedDeadline;
+};
 
-    const handleClick = () => {
-        navigate(`/jobs/${job._id}`);
-    };
+const JobCard = ({ job }) => {
+  const deadline = formatDeadline(job?.applicationDeadline);
+  const isExpired = deadline ? deadline.getTime() < Date.now() : false;
+  const postedDate = job?.postedOn ? new Date(job.postedOn) : null;
+  const validPostedDate = postedDate && !Number.isNaN(postedDate.getTime());
+  const jobUrl = new URL("/jobs/" + job?._id, window.location.origin).toString();
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            const card = document.getElementById(`job-card-${index}`);
-            if (card) {
-                card.style.opacity = 1;
-                card.style.transform = 'translateY(0)';
-            }
-        }, index * 100); // Stagger animation based on index
-
-        return () => clearTimeout(timer);
-    }, [index]);
-
-    const url = `${window.location.href}/${job._id}`;
-
-    return (
-        <Paper
-            id={`job-card-${index}`}
-            elevation={3}
-            sx={{
-                padding: 2,
-                borderLeft: "5px solid transparent",
-                transition: "all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)",
-                opacity: 0,
-                transform: 'translateY(20px)',
-                '&:hover': {
-                    borderColor: jobExpiry || !job?.applicationDeadline ? "green" : "red",
-                    cursor: "pointer",
+  return (
+    <Paper
+      elevation={0}
+      sx={{
+        p: { xs: 2, sm: 2.5 },
+        minWidth: 0,
+        border: "1px solid #e4e9f2",
+        borderLeft: { xs: "1px solid #e4e9f2", sm: "4px solid #e4e9f2" },
+        borderRadius: 3,
+        bgcolor: "white",
+        transition: "border-color .2s ease, box-shadow .2s ease, transform .2s ease",
+        "&:hover": {
+          borderColor: "#b9caff",
+          borderLeftColor: { sm: "#2456d7" },
+          boxShadow: "0 14px 32px rgba(24,42,72,.09)",
+          transform: "translateY(-2px)",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&:hover": { transform: "none" },
+        },
+      }}
+    >
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        alignItems={{ xs: "stretch", sm: "flex-start" }}
+        justifyContent="space-between"
+        spacing={1.5}
+      >
+        <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+          <Stack
+            direction={{ xs: "column-reverse", sm: "row" }}
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={1}
+          >
+            {deadline && (
+              <Chip
+                label={isExpired ? "Applications closed" : "Open"}
+                size="small"
+                color={isExpired ? "default" : "success"}
+                variant={isExpired ? "outlined" : "filled"}
+                sx={{ fontWeight: 700 }}
+              />
+            )}
+            <Typography
+              component={Link}
+              to={"/jobs/" + job?._id}
+              variant="h6"
+              sx={{
+                minWidth: 0,
+                color: "#172a46",
+                fontWeight: 800,
+                lineHeight: 1.25,
+                textDecoration: "none",
+                overflowWrap: "anywhere",
+                "&:hover": { color: "#2456d7" },
+                "&:focus-visible": {
+                  outline: "2px solid #2456d7",
+                  outlineOffset: 3,
                 },
-                position: 'relative',
-            }}
-            onClick={handleClick}
+              }}
+            >
+              {job?.title || "Untitled role"}
+            </Typography>
+          </Stack>
+          <Typography sx={{ mt: 0.7, color: "#526078", fontWeight: 650 }}>
+            {job?.company || "Company"}
+          </Typography>
+        </Box>
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent={{ xs: "flex-start", sm: "flex-end" }}
+          sx={{ flexShrink: 0, ml: { sm: 1 } }}
         >
-            <Box display="flex" flexDirection="column">
-                <Box display="flex" alignItems="center" justifyContent="space-between">
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        {job.title}
-                    </Typography>
-                    <Box>
-                        <ShareButtons url={url} shareTitle={job?.title} description={job?.description} />
-                        <SaveJobBookMark jobId={job._id} />
-                    </Box>
-                </Box>
-                <Typography color="textSecondary" sx={{ fontWeight: 600 }}>
-                    {job.company}
-                </Typography>
+          <ShareButtons url={jobUrl} shareTitle={job?.title} description={job?.description} />
+          <SaveJobBookMark jobId={job?._id} />
+        </Stack>
+      </Stack>
 
-                <Box display="flex" flexWrap="wrap" gap={2} mt={1}>
-                    <Box display="flex" alignItems="center" gap={1}>
-                        <WorkOutlineIcon sx={{ color: "#00000099" }} aria-label="Job Level" />
-                        <Typography variant="body1">{job.jobLevel}</Typography>
-                    </Box>
-                    <Box display="flex" alignItems="center" gap={1}>
-                        <CurrencyRupeeIcon sx={{ color: "#00000099" }} aria-label="Salary" />
-                        <Typography variant="body1">
-                            {job.salary ? job.salary : "Not specified"}
-                        </Typography>
-                    </Box>
-                    <Box display="flex" alignItems="center" gap={1}>
-                        <LocationOnIcon sx={{ color: "#00000099" }} aria-label="Location" />
-                        <Typography variant="body1">{job.location}</Typography>
-                    </Box>
-                </Box>
+      <Stack
+        direction="row"
+        useFlexGap
+        flexWrap="wrap"
+        spacing={1}
+        sx={{ mt: 2 }}
+      >
+        {job?.location && (
+          <Chip
+            icon={<LocationOnRoundedIcon />}
+            label={job.location}
+            size="small"
+            variant="outlined"
+            sx={{ maxWidth: "100%", "& .MuiChip-label": { overflow: "hidden", textOverflow: "ellipsis" } }}
+          />
+        )}
+        {job?.employmentType && (
+          <Chip
+            icon={<BusinessCenterRoundedIcon />}
+            label={job.employmentType}
+            size="small"
+            variant="outlined"
+          />
+        )}
+        {job?.jobLevel && (
+          <Chip
+            icon={<WorkOutlineRoundedIcon />}
+            label={job.jobLevel}
+            size="small"
+            variant="outlined"
+          />
+        )}
+        {job?.salary ? (
+          <Chip
+            icon={<CurrencyRupeeRoundedIcon />}
+            label={job.salary}
+            size="small"
+            variant="outlined"
+            sx={{ fontWeight: 700 }}
+          />
+        ) : (
+          <Chip
+            icon={<CurrencyRupeeRoundedIcon />}
+            label="Salary not specified"
+            size="small"
+            variant="outlined"
+          />
+        )}
+      </Stack>
 
-                <Box display="flex" alignItems="center" gap={1} mt={1}>
-                    <ArticleIcon sx={{ color: "#00000099" }} aria-label="Responsibilities" />
-                    <Typography variant="body1" noWrap>
-                        {job.description?.length < 100
-                            ? job?.description
-                            : `${job?.description?.slice(0, 90)}...`}
-                    </Typography>
-                </Box>
+      {job?.description && (
+        <Typography
+          variant="body2"
+          sx={{
+            mt: 1.75,
+            color: "#63718a",
+            lineHeight: 1.65,
+            display: "-webkit-box",
+            WebkitBoxOrient: "vertical",
+            WebkitLineClamp: 2,
+            overflow: "hidden",
+            overflowWrap: "anywhere",
+          }}
+        >
+          {job.description}
+        </Typography>
+      )}
 
-                <Box display="flex" alignItems="center" gap={1} mt={1} flexWrap="wrap">
-                    <PsychologyIcon sx={{ color: "#00000099" }} aria-label="Skills" />
-                    {job?.skills?.slice(0, 5).map((skill, index) => (
-                        <Chip key={index} label={skill} size="small" sx={{ marginRight: 0.5 }} />
-                    ))}
-                </Box>
+      {!!job?.skills?.length && (
+        <Stack
+          direction="row"
+          alignItems="center"
+          spacing={0.75}
+          useFlexGap
+          flexWrap="wrap"
+          sx={{ mt: 1.5, minWidth: 0 }}
+        >
+          <PsychologyRoundedIcon fontSize="small" sx={{ color: "#8290a5" }} />
+          {job.skills.slice(0, 5).map((skill, index) => (
+            <Chip
+              key={skill + "-" + index}
+              label={skill}
+              size="small"
+              sx={{ bgcolor: "#f0f3f8", color: "#526078" }}
+            />
+          ))}
+          {job.skills.length > 5 && (
+            <Typography variant="caption" color="text.secondary">
+              +{job.skills.length - 5} more
+            </Typography>
+          )}
+        </Stack>
+      )}
 
-                <Box display="flex" alignItems="center" justifyContent="space-between" mt={2}>
-                    <Typography variant="body2" color="textSecondary">
-                        <ReactTimeAgo date={new Date(job?.postedOn).getTime()} locale="en-US" />
-                    </Typography>
-
-                    <Button
-                        component={Link}
-                        to={`/jobs/${job._id}`}
-                        variant="contained"
-                        color="primary"
-                        size="small"
-                        endIcon={<ArrowForwardIcon />}
-                        sx={{
-                            transition: "all 0.3s ease-in-out",
-                            '&:hover': {
-                                backgroundColor: "primary.dark",
-                            },
-                        }}
-                    >
-                        View Job
-                    </Button>
-                </Box>
-            </Box>
-        </Paper>
-    );
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        alignItems={{ xs: "stretch", sm: "center" }}
+        justifyContent="space-between"
+        spacing={1.5}
+        sx={{
+          mt: 2,
+          pt: 1.75,
+          borderTop: "1px solid #edf0f5",
+        }}
+      >
+        <Stack direction="row" alignItems="center" spacing={0.75} sx={{ color: "#7b879a" }}>
+          {validPostedDate ? (
+            <>
+              <CalendarMonthRoundedIcon fontSize="small" />
+              <Typography variant="caption">
+                <ReactTimeAgo date={postedDate.getTime()} locale="en-US" />
+              </Typography>
+            </>
+          ) : (
+            <Typography variant="caption">Posting date unavailable</Typography>
+          )}
+        </Stack>
+        <Button
+          component={Link}
+          to={"/jobs/" + job?._id}
+          variant="contained"
+          endIcon={<ArrowForwardRoundedIcon />}
+          sx={{
+            alignSelf: { xs: "stretch", sm: "center" },
+            minHeight: 42,
+            px: 2,
+            fontWeight: 700,
+          }}
+        >
+          View role
+        </Button>
+      </Stack>
+    </Paper>
+  );
 };
 
 export default React.memo(JobCard);
