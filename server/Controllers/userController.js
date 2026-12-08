@@ -8,7 +8,11 @@ export const userRegister = async (req, res) => {
     if (!userName || !password || !confirmPassword || !email) {
       return res.status(400).json({ message: "All fields are required" });
     }
-    const existingUser = await user.findOne({ $or: [{ userName }, { email }] });
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await user.findOne({ $or: [{ userName }, { email: normalizedEmail }] });
     if (existingUser) {
       const field = existingUser.userName === userName ? "userName" : "email";
       return res.status(409).json({ message: `This ${field} already exists` });
@@ -21,10 +25,16 @@ export const userRegister = async (req, res) => {
     const passwordHash = await bcryptjs.hash(password, 10);
     const newUser = await user.create({
       userName,
-      email,
+      email: normalizedEmail,
       password: passwordHash,
     });
-    return res.status(201).json({ newUser, message: "Welcome to CodeRoutine" });
+    const userData = {
+      _id: newUser._id,
+      userName: newUser.userName,
+      email: newUser.email,
+      role: newUser.role,
+    };
+    return res.status(201).json({ user: userData, message: "Welcome to CodeRoutine" });
   } catch (error) {
     console.log(error);
     return res.status(500).json({ message: "Something went wrong" });
