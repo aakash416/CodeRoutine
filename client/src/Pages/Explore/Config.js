@@ -11,66 +11,65 @@ export const data = [
   {
     id: 1,
     image: TheCodeRoutineBegineersGuide,
-    biggerText: "The CodeRoutine Begineers Guide",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    biggerText: "The CodeRoutine Beginners Guide",
+    smallerText: "A practical starting point for your CodeRoutine interview prep.",
+    category: "Foundations",
     coins: 300,
   },
-  ,
   {
     id: 2,
     image: DataStructuresandAlgorithms,
     biggerText: "Data Structures and Algorithms",
-    smallerText: "CodeRoutine's Interview Crash Course",
+    smallerText: "Strengthen the core concepts behind technical interviews.",
+    category: "Algorithms",
     coins: 200,
   },
   {
     id: 3,
     image: SystemDesignInterviews,
-    biggerText: "System Design Interviews ",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    biggerText: "System Design Interviews",
+    smallerText: "Learn to reason about scalable systems and tradeoffs.",
+    category: "System design",
     coins: 200,
   },
-
   {
     id: 4,
     image: TopInterviewQuestions,
     biggerText: "Top Interview Questions",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    smallerText: "Practice the questions that come up most often.",
+    category: "Interview prep",
     coins: 400,
   },
   {
     id: 5,
     image: googleImg,
     biggerText: "Google Interviews",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    smallerText: "Get familiar with the style of Google interview questions.",
+    category: "Company prep",
     coins: 500,
   },
   {
     id: 6,
     image: facebookImg,
-    biggerText: "FaceBook",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    biggerText: "Meta Interviews",
+    smallerText: "Prepare for the technical interview process at Meta.",
+    category: "Company prep",
     coins: 600,
   },
   {
     id: 7,
     image: microsoftImg,
-    biggerText: "Microsoft",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    biggerText: "Microsoft Interviews",
+    smallerText: "Explore common Microsoft interview topics and questions.",
+    category: "Company prep",
     coins: 700,
   },
   {
     id: 8,
     image: amazonImg,
-    biggerText: "Amazon",
-    smallerText: "CodeRoutine's Interview Crash Course",
-
+    biggerText: "Amazon Interviews",
+    smallerText: "Review interview themes and practice for Amazon roles.",
+    category: "Company prep",
     coins: 800,
   },
 ];
