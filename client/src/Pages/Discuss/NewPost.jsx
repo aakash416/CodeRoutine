@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import {
   Button,
   Dialog,
@@ -8,7 +8,9 @@ import {
   TextField,
   CircularProgress,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import ReactQuill from "react-quill";
 import CloseIcon from "@mui/icons-material/Close";
 import SendIcon from "@mui/icons-material/Send";
@@ -23,123 +25,156 @@ const NewPost = (props) => {
     tags: "",
   });
   const [error, setError] = useState(null);
-
   const dispatch = useDispatch();
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const handleCreatePost = async (e) => {
-    e.preventDefault();
-    if (!newPostData.title || !newPostData.content || !newPostData.tags) {
-      setError("All fields are required.");
+  const handleCreatePost = async (event) => {
+    event.preventDefault();
+    if (
+      !newPostData.title.trim() ||
+      !newPostData.content.replace(/<[^>]*>/g, "").trim() ||
+      !newPostData.tags.trim()
+    ) {
+      setError("Add a title, post content, and at least one topic tag.");
       return;
     }
 
     try {
       setPostLoading(true);
-      dispatch(createDiscuss(newPostData));
+      setError(null);
+      await dispatch(
+        createDiscuss({
+          ...newPostData,
+          title: newPostData.title.trim(),
+          tags: newPostData.tags
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter(Boolean),
+        })
+      ).unwrap();
       setNewPostData({ title: "", content: "", tags: "" });
       props.setOpenDialog(false);
-    } catch (error) {
-      console.error("Error creating post:", error);
+      props.setDiscussions?.();
+    } catch (createError) {
+      setError(
+        createError?.response?.data?.message ||
+          createError?.message ||
+          "Your post could not be created. Please try again."
+      );
     } finally {
       setPostLoading(false);
     }
   };
 
-  const handleContentChange = (value) => {
-    setNewPostData({ ...newPostData, content: value });
+  const handleClose = () => {
+    if (!postLoading) props.handleCloseDialog();
   };
 
   return (
     <Dialog
       open={props.openDialog}
-      onClose={props.handleCloseDialog}
-      aria-labelledby="form-dialog-title"
+      onClose={handleClose}
+      aria-labelledby="new-discussion-title"
       fullWidth
-      maxWidth="lg"
+      fullScreen={isSmallScreen}
+      maxWidth="md"
+      PaperProps={{
+        sx: {
+          borderRadius: { xs: 0, sm: 4 },
+          bgcolor: "background.paper",
+        },
+      }}
     >
-      <DialogTitle>Create New Post</DialogTitle>
-      <DialogContent>
-        <TextField
-          autoFocus
-          margin="dense"
-          id="title"
-          label="Title"
-          type="text"
-          fullWidth
-          value={newPostData.title}
-          onChange={(e) =>
-            setNewPostData({ ...newPostData, title: e.target.value })
-          }
-          required
-          InputProps={{
-            endAdornment: postLoading ? (
-              <CircularProgress color="inherit" size={20} />
-            ) : null,
-          }}
-        />
-        <TextField
-          label="Tags (comma separated)"
-          fullWidth
-          id="tags"
-          margin="dense"
-          type="text"
-          value={newPostData.tags}
-          onChange={(e) =>
-            setNewPostData({ ...newPostData, tags: e.target.value })
-          }
-          required
-          InputProps={{
-            endAdornment: postLoading ? (
-              <CircularProgress color="inherit" size={20} />
-            ) : null,
-          }}
-        />
-        <ReactQuill
-          value={newPostData.content}
-          onChange={handleContentChange}
-          theme="snow"
-          placeholder="Write your post here..."
-          style={{ height: "200px", marginBottom: "50px" }}
-        />
-
-        {error && (
-          <Typography
-            color="error"
-            variant="body2"
-            sx={{ display: "flex", alignItems: "center" }}
-            component="div"
-            alignItems="center"
-            justifyContent="center"
+      <Box component="form" onSubmit={handleCreatePost}>
+        <DialogTitle id="new-discussion-title" sx={{ fontWeight: 800 }}>
+          Start a discussion
+        </DialogTitle>
+        <DialogContent dividers>
+          <TextField
+            autoFocus
+            margin="dense"
+            id="discussion-title"
+            label="Title"
+            type="text"
+            fullWidth
+            value={newPostData.title}
+            onChange={(event) =>
+              setNewPostData({ ...newPostData, title: event.target.value })
+            }
+            required
+            disabled={postLoading}
+          />
+          <TextField
+            label="Topics (comma separated)"
+            fullWidth
+            id="discussion-tags"
+            margin="dense"
+            type="text"
+            value={newPostData.tags}
+            onChange={(event) =>
+              setNewPostData({ ...newPostData, tags: event.target.value })
+            }
+            helperText="Add one or more short tags, like JavaScript or interviews."
+            required
+            disabled={postLoading}
+          />
+          <Box
+            sx={{
+              mt: 2,
+              "& .ql-toolbar.ql-snow, & .ql-container.ql-snow": {
+                borderColor: "divider",
+              },
+              "& .ql-toolbar.ql-snow": {
+                borderTopLeftRadius: 8,
+                borderTopRightRadius: 8,
+              },
+              "& .ql-container.ql-snow": {
+                borderBottomLeftRadius: 8,
+                borderBottomRightRadius: 8,
+                minHeight: 190,
+                color: "text.primary",
+                bgcolor: "background.paper",
+              },
+              "& .ql-editor": { minHeight: 190 },
+            }}
           >
-            {error}
-          </Typography>
-        )}
+            <ReactQuill
+              value={newPostData.content}
+              onChange={(content) =>
+                setNewPostData({ ...newPostData, content })
+              }
+              theme="snow"
+              placeholder="Share a question, idea, or solution..."
+              readOnly={postLoading}
+            />
+          </Box>
 
-        <DialogActions>
+          {error && (
+            <Typography color="error" variant="body2" sx={{ mt: 1.5 }}>
+              {error}
+            </Typography>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ p: 2 }}>
           <Button
-            onClick={props.handleCloseDialog}
-            color="primary"
-            variant="contained"
+            onClick={handleClose}
+            color="inherit"
             startIcon={<CloseIcon />}
-            size="small"
             disabled={postLoading}
           >
             Cancel
           </Button>
           <Button
-            onClick={handleCreatePost}
-            color="primary"
+            type="submit"
             variant="contained"
-            size="small"
-            startIcon={
-              postLoading ? <CircularProgress size={20} /> : <SendIcon />
-            }
+            startIcon={postLoading ? <CircularProgress size={18} /> : <SendIcon />}
             disabled={postLoading}
           >
-            Post
+            {postLoading ? "Publishing…" : "Publish discussion"}
           </Button>
         </DialogActions>
-      </DialogContent>
+      </Box>
     </Dialog>
   );
 };
