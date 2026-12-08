@@ -35,7 +35,6 @@ const Problems = () => {
   const [search, setSearch] = useState("");
   const [difficulty, setDifficulty] = useState("All");
   const [selectedTags, setSelectedTags] = useState([]);
-  const [sortBy, setSortBy] = useState("title");
   const [page, setPage] = useState(1);
   const { userData } = ContextStore();
   const dispatch = useDispatch();
@@ -82,7 +81,7 @@ const Problems = () => {
           sensitivity: "base",
         })
       );
-  }, [questions, search, difficulty, selectedTags, sortBy]);
+  }, [questions, search, difficulty, selectedTags]);
 
   const pageCount = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
   const visibleQuestions = filteredQuestions.slice(
@@ -249,7 +248,7 @@ const Problems = () => {
           </Box>
         </Paper>
 
-        <Box sx={{ mt: { xs: 4, md: 6 } }}>
+        <Box id="problem-library" sx={{ mt: { xs: 4, md: 6 }, scrollMarginTop: 24 }}>
           <Stack
             direction={{ xs: "column", md: "row" }}
             alignItems={{ xs: "stretch", md: "flex-end" }}
