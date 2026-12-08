@@ -45,11 +45,13 @@ export const userLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!normalizedEmail || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const existingUser = await user.findOne({ email });
+    const existingUser = await user.findOne({ email: normalizedEmail });
     if (!existingUser) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
