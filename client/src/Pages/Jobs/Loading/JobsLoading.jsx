@@ -6,7 +6,7 @@ const JobsLoader = () => {
     <Grid container spacing={3} mb={3}>
       {Array.from(new Array(3)).map((_, index) => (
         <Grid item key={index} xs={12} sm={12} md={12}>
-          <Paper elevation={3} sx={{ padding: 2 }}>
+          <Paper elevation={0} sx={{ p: 2, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
             <Skeleton variant="text" width="60%" height={30} />
             <Skeleton variant="text" width="40%" height={30} />
             <Box display="flex" gap={4} mt={1} mb={1}>

@@ -6,25 +6,27 @@ import BookmarkIcon from "@mui/icons-material/Bookmark";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 
 const SaveJobBookMark = ({ jobId }) => {
-    const dispatch = useDispatch();
-    const isSaved = useSelector((state) =>
-        state.jobs.jobs.find((j) => j._id === jobId)?.saved
-    );
-    const toggleSaveStatus = async (e) => {
-        e.stopPropagation();
-        dispatch(toggleSavedJob(jobId));
-    };
-    return (
-        <IconButton
-            onClick={toggleSaveStatus}
-            sx={{
-                color: isSaved ? 'blue' : 'grey',
-            }}
-            aria-label="Save Job"
-        >
-            {isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}
-        </IconButton>
-    );
+  const dispatch = useDispatch();
+  const isSaved = useSelector((state) =>
+    state.jobs.jobs.find((job) => job._id === jobId)?.saved
+  );
+
+  const toggleSaveStatus = (event) => {
+    event.stopPropagation();
+    if (jobId) dispatch(toggleSavedJob(jobId));
+  };
+
+  return (
+    <IconButton
+      onClick={toggleSaveStatus}
+      disabled={!jobId}
+      color={isSaved ? "primary" : "default"}
+      aria-label={isSaved ? "Remove saved job" : "Save job"}
+      aria-pressed={Boolean(isSaved)}
+    >
+      {isSaved ? <BookmarkIcon /> : <BookmarkBorderIcon />}
+    </IconButton>
+  );
 };
 
 export default SaveJobBookMark;

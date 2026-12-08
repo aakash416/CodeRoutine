@@ -38,15 +38,17 @@ const JobCard = ({ job }) => {
       sx={{
         p: { xs: 2, sm: 2.5 },
         minWidth: 0,
-        border: "1px solid #e4e9f2",
-        borderLeft: { xs: "1px solid #e4e9f2", sm: "4px solid #e4e9f2" },
+        border: 1,
+        borderColor: "divider",
+        borderLeftWidth: { xs: 1, sm: 4 },
+        borderLeftStyle: "solid",
         borderRadius: 3,
-        bgcolor: "white",
+        bgcolor: "background.paper",
         transition: "border-color .2s ease, box-shadow .2s ease, transform .2s ease",
         "&:hover": {
-          borderColor: "#b9caff",
-          borderLeftColor: { sm: "#2456d7" },
-          boxShadow: "0 14px 32px rgba(24,42,72,.09)",
+          borderColor: "primary.main",
+          borderLeftColor: { sm: "primary.main" },
+          boxShadow: "0 14px 32px rgba(0,0,0,.14)",
           transform: "translateY(-2px)",
         },
         "@media (prefers-reduced-motion: reduce)": {
@@ -82,14 +84,15 @@ const JobCard = ({ job }) => {
               variant="h6"
               sx={{
                 minWidth: 0,
-                color: "#172a46",
+                color: "text.primary",
                 fontWeight: 800,
                 lineHeight: 1.25,
                 textDecoration: "none",
                 overflowWrap: "anywhere",
-                "&:hover": { color: "#2456d7" },
+                "&:hover": { color: "primary.main" },
                 "&:focus-visible": {
-                  outline: "2px solid #2456d7",
+                  outline: "2px solid",
+                  outlineColor: "primary.main",
                   outlineOffset: 3,
                 },
               }}
@@ -97,7 +100,7 @@ const JobCard = ({ job }) => {
               {job?.title || "Untitled role"}
             </Typography>
           </Stack>
-          <Typography sx={{ mt: 0.7, color: "#526078", fontWeight: 650 }}>
+          <Typography sx={{ mt: 0.7, color: "text.secondary", fontWeight: 650 }}>
             {job?.company || "Company"}
           </Typography>
         </Box>
@@ -167,7 +170,7 @@ const JobCard = ({ job }) => {
           variant="body2"
           sx={{
             mt: 1.75,
-            color: "#63718a",
+            color: "text.secondary",
             lineHeight: 1.65,
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
@@ -189,13 +192,13 @@ const JobCard = ({ job }) => {
           flexWrap="wrap"
           sx={{ mt: 1.5, minWidth: 0 }}
         >
-          <PsychologyRoundedIcon fontSize="small" sx={{ color: "#8290a5" }} />
+          <PsychologyRoundedIcon fontSize="small" color="action" />
           {job.skills.slice(0, 5).map((skill, index) => (
             <Chip
               key={skill + "-" + index}
               label={skill}
               size="small"
-              sx={{ bgcolor: "#f0f3f8", color: "#526078" }}
+              sx={{ bgcolor: "action.hover", color: "text.secondary" }}
             />
           ))}
           {job.skills.length > 5 && (
@@ -214,10 +217,11 @@ const JobCard = ({ job }) => {
         sx={{
           mt: 2,
           pt: 1.75,
-          borderTop: "1px solid #edf0f5",
+          borderTop: 1,
+          borderColor: "divider",
         }}
       >
-        <Stack direction="row" alignItems="center" spacing={0.75} sx={{ color: "#7b879a" }}>
+        <Stack direction="row" alignItems="center" spacing={0.75} sx={{ color: "text.secondary" }}>
           {validPostedDate ? (
             <>
               <CalendarMonthRoundedIcon fontSize="small" />
