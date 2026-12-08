@@ -11,15 +11,12 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { toast } from "react-toastify";
 import CircularProgress from "@mui/material/CircularProgress";
 import codeRoutineLogo from "../../assets/logo.png";
 import { Avatar, Skeleton } from "@mui/material";
 import { registerUser } from "../../Api/userApi";
 import Loading from "./Loading";
-
-const defaultTheme = createTheme();
 
 const CombinedLink = React.forwardRef(function CombinedLink(props, ref) {
   return <RouterLink ref={ref} {...props} />;
@@ -58,7 +55,6 @@ export default function SignUp() {
   };
 
   return (
-    <ThemeProvider theme={defaultTheme}>
       {isLoading && <Loading />}
       <Container component="main" maxWidth="xs" sx={{ minHeight: "100vh" }}>
         <CssBaseline />
@@ -190,6 +186,5 @@ export default function SignUp() {
           </Stack>
         </Box>
       </Container>
-    </ThemeProvider>
   );
 }
