@@ -104,7 +104,7 @@ export const googleLogin = async (req, res) => {
         audience: process.env.GOOGLE_CLIENT_ID,
       });
       payload = ticket.getPayload();
-    } catch (error) {
+    } catch {
       return res.status(401).json({ message: "Google credential is invalid or expired" });
     }
 
