@@ -55,6 +55,7 @@ export default function SignUp() {
   };
 
   return (
+    <>
       {isLoading && <Loading />}
       <Container component="main" maxWidth="xs" sx={{ minHeight: "100vh" }}>
         <CssBaseline />
@@ -186,5 +187,6 @@ export default function SignUp() {
           </Stack>
         </Box>
       </Container>
+    </>
   );
 }
