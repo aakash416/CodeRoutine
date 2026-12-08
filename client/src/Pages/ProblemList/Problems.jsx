@@ -25,10 +25,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProblems } from "../../features/problems/problemActions";
 import { ContextStore } from "../../Context/ContextStore";
 
-const difficultyColors = {
-  Easy: { color: "#16835d", background: "#e5f5ee" },
-  Medium: { color: "#a5660c", background: "#fff2d9" },
-  Hard: { color: "#c2444d", background: "#ffeaeb" },
+const getDifficultyColor = (difficulty) => {
+  switch (String(difficulty || "").toLowerCase()) {
+    case "easy": return "success";
+    case "medium": return "warning";
+    case "hard": return "error";
+    default: return "default";
+  }
 };
 
 const Problems = () => {
@@ -62,7 +65,9 @@ const Problems = () => {
     const query = search.trim().toLowerCase();
     return questions
       .filter((question) => {
-        const tags = Array.isArray(question?.tags) ? question.tags : [];
+        const tags = Array.isArray(question?.tags)
+          ? question.tags.map((tag) => String(tag).trim()).filter(Boolean)
+          : [];
         const matchesSearch =
           !query ||
           [question?.title, question?.description, ...tags]
@@ -84,9 +89,10 @@ const Problems = () => {
   }, [questions, search, difficulty, selectedTags]);
 
   const pageCount = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
   const visibleQuestions = filteredQuestions.slice(
-    (page - 1) * pageSize,
-    page * pageSize
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
   );
 
   const toggleTag = (tag) => {
@@ -118,7 +124,7 @@ const Problems = () => {
         minHeight: "100vh",
         pb: { xs: 5, md: 9 },
         background:
-          "radial-gradient(ellipse at 78% 0%, rgba(119, 105, 255, .13), transparent 32%), #f7f8fc",
+          "radial-gradient(ellipse at 78% 0%, rgba(119, 105, 255, .13), transparent 32%), var(--app-page-bg)",
       }}
     >
       <Container maxWidth="lg" sx={{ pt: { xs: 3, sm: 5, md: 7 } }}>
@@ -257,10 +263,10 @@ const Problems = () => {
             sx={{ mb: 2.5 }}
           >
             <Box>
-              <Typography component="h2" variant="h4" sx={{ fontWeight: 850, letterSpacing: "-.035em", color: "#20243d" }}>
+              <Typography component="h2" variant="h4" sx={{ fontWeight: 850, letterSpacing: "-.035em", color: "text.primary" }}>
                 Problem library
               </Typography>
-              <Typography sx={{ mt: 0.5, color: "#70758b" }}>
+              <Typography sx={{ mt: 0.5, color: "text.secondary" }}>
                 {filteredQuestions.length} {filteredQuestions.length === 1 ? "challenge" : "challenges"} to explore
               </Typography>
             </Box>
@@ -277,7 +283,7 @@ const Problems = () => {
                 sx={{
                   minWidth: { sm: 290 },
                   "& .MuiOutlinedInput-root": {
-                    bgcolor: "#fff",
+                    bgcolor: "background.paper",
                     borderRadius: 3,
                     minHeight: 46,
                   },
@@ -285,7 +291,7 @@ const Problems = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRoundedIcon sx={{ color: "#7a7f96" }} />
+                      <SearchRoundedIcon color="action" />
                     </InputAdornment>
                   ),
                 }}
@@ -301,12 +307,12 @@ const Problems = () => {
                 aria-label="Filter by difficulty"
                 sx={{
                   minWidth: { xs: "100%", sm: 150 },
-                  "& .MuiOutlinedInput-root": { bgcolor: "#fff", borderRadius: 3, minHeight: 46 },
+                  "& .MuiOutlinedInput-root": { bgcolor: "background.paper", borderRadius: 3, minHeight: 46 },
                 }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <TuneRoundedIcon sx={{ color: "#7a7f96", fontSize: 19 }} />
+                      <TuneRoundedIcon color="action" sx={{ fontSize: 19 }} />
                     </InputAdornment>
                   ),
                 }}
@@ -325,7 +331,7 @@ const Problems = () => {
               spacing={1}
               sx={{ mb: 2.5 }}
             >
-              <Typography sx={{ color: "#777c91", fontSize: ".83rem", fontWeight: 700, flexShrink: 0 }}>
+              <Typography sx={{ color: "text.secondary", fontSize: ".83rem", fontWeight: 700, flexShrink: 0 }}>
                 TOPICS
               </Typography>
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
@@ -340,10 +346,10 @@ const Problems = () => {
                       sx={{
                         borderRadius: 2,
                         fontWeight: 650,
-                        color: active ? "#fff" : "#626982",
-                        bgcolor: active ? "#5554c8" : "#fff",
-                        borderColor: active ? "#5554c8" : "#e3e6ef",
-                        "&:hover": { bgcolor: active ? "#4645b0" : "#f0f1fa" },
+                        color: active ? "primary.contrastText" : "text.secondary",
+                        bgcolor: active ? "primary.main" : "background.paper",
+                        borderColor: active ? "primary.main" : "divider",
+                        "&:hover": { bgcolor: active ? "primary.dark" : "action.hover" },
                       }}
                     />
                   );
@@ -371,7 +377,7 @@ const Problems = () => {
           {loading ? (
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
               {Array.from({ length: 6 }).map((_, index) => (
-                <Paper key={index} elevation={0} sx={{ p: 2.5, border: "1px solid #e8eaf2", borderRadius: 4 }}>
+                <Paper key={index} elevation={0} sx={{ p: 2.5, border: 1, borderColor: "divider", borderRadius: 4 }}>
                   <Skeleton width="28%" height={28} />
                   <Skeleton width="75%" height={36} sx={{ mt: 1 }} />
                   <Skeleton height={52} />
@@ -392,11 +398,10 @@ const Problems = () => {
               }}
             >
               {visibleQuestions.map((problem, index) => {
-                const difficultyStyle = difficultyColors[problem?.difficulty] || {
-                  color: "#626982",
-                  background: "#eff0f5",
-                };
-                const tags = Array.isArray(problem?.tags) ? problem.tags : [];
+                const difficultyColor = getDifficultyColor(problem?.difficulty);
+                const tags = Array.isArray(problem?.tags)
+                  ? problem.tags.map((tag) => String(tag).trim()).filter(Boolean)
+                  : [];
                 const samples = Array.isArray(problem?.sampleTestCases)
                   ? problem.sampleTestCases.length
                   : 0;
@@ -411,13 +416,14 @@ const Problems = () => {
                       minWidth: 0,
                       p: { xs: 2.25, sm: 2.5 },
                       borderRadius: 4,
-                      bgcolor: "#fff",
-                      border: "1px solid #e9eaf2",
+                      bgcolor: "background.paper",
+                      border: 1,
+                      borderColor: "divider",
                       transition: "transform .2s ease, box-shadow .2s ease, border-color .2s ease",
                       "&:hover": {
                         transform: "translateY(-4px)",
-                        borderColor: "#c9c8f2",
-                        boxShadow: "0 16px 36px rgba(43, 46, 87, .10)",
+                        borderColor: "primary.main",
+                        boxShadow: "0 16px 36px rgba(0,0,0,.14)",
                       },
                       "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
                     }}
@@ -425,16 +431,17 @@ const Problems = () => {
                     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
                       <Chip
                         label={problem?.difficulty || "Unrated"}
+                        color={difficultyColor}
+                        variant="outlined"
                         size="small"
                         sx={{
                           fontWeight: 750,
-                          color: difficultyStyle.color,
-                          bgcolor: difficultyStyle.background,
+                          
                           borderRadius: 1.5,
                         }}
                       />
-                      <Typography variant="caption" sx={{ color: "#9297a9", fontWeight: 650 }}>
-                        Challenge {String((page - 1) * pageSize + index + 1).padStart(2, "0")}
+                      <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 650 }}>
+                        Challenge {String((currentPage - 1) * pageSize + index + 1).padStart(2, "0")}
                       </Typography>
                     </Stack>
                     <Typography
@@ -443,7 +450,7 @@ const Problems = () => {
                         mt: 2,
                         fontWeight: 800,
                         fontSize: "1.15rem",
-                        color: "#20243d",
+                        color: "text.primary",
                         letterSpacing: "-.02em",
                       }}
                     >
@@ -452,7 +459,7 @@ const Problems = () => {
                     <Typography
                       sx={{
                         mt: 1,
-                        color: "#73788d",
+                        color: "text.secondary",
                         fontSize: ".9rem",
                         lineHeight: 1.65,
                         display: "-webkit-box",
@@ -470,13 +477,13 @@ const Problems = () => {
                           <Typography
                             key={tag}
                             component="span"
-                            sx={{ color: "#777c95", bgcolor: "#f3f4fa", px: 1, py: 0.45, borderRadius: 1.5, fontSize: ".72rem", fontWeight: 700 }}
+                            sx={{ color: "text.secondary", bgcolor: "action.hover", px: 1, py: 0.45, borderRadius: 1.5, fontSize: ".72rem", fontWeight: 700 }}
                           >
                             {tag}
                           </Typography>
                         ))}
                         {tags.length > 3 && (
-                          <Typography sx={{ color: "#8b90a2", fontSize: ".72rem", alignSelf: "center" }}>
+                          <Typography sx={{ color: "text.secondary", fontSize: ".72rem", alignSelf: "center" }}>
                             +{tags.length - 3}
                           </Typography>
                         )}
@@ -488,7 +495,7 @@ const Problems = () => {
                       sx={{
                         mt: "auto",
                         pt: 2.25,
-                        color: "#858a9d",
+                        color: "text.secondary",
                         fontSize: ".78rem",
                       }}
                     >
@@ -515,11 +522,11 @@ const Problems = () => {
                         borderRadius: 2.5,
                         py: 1.1,
                         px: 1.5,
-                        color: "#fff",
-                        bgcolor: "#5554c8",
+                        color: "primary.contrastText",
+                        bgcolor: "primary.main",
                         fontWeight: 750,
                         textTransform: "none",
-                        "&:hover": { bgcolor: "#4645b0" },
+                        "&:hover": { bgcolor: "primary.dark" },
                       }}
                     >
                       Solve challenge
@@ -531,13 +538,13 @@ const Problems = () => {
           ) : (
             <Paper
               elevation={0}
-              sx={{ py: { xs: 6, md: 9 }, px: 3, textAlign: "center", border: "1px solid #e8eaf2", borderRadius: 4 }}
+              sx={{ py: { xs: 6, md: 9 }, px: 3, textAlign: "center", border: 1, borderColor: "divider", borderRadius: 4 }}
             >
-              <SearchRoundedIcon sx={{ fontSize: 42, color: "#9b9eb2" }} />
+              <SearchRoundedIcon sx={{ fontSize: 42, color: "text.secondary" }} />
               <Typography component="h3" variant="h6" sx={{ mt: 1, fontWeight: 800 }}>
                 {questions.length ? "No challenges match those filters" : "No challenges yet"}
               </Typography>
-              <Typography sx={{ mt: 0.75, color: "#777c91" }}>
+              <Typography sx={{ mt: 0.75, color: "text.secondary" }}>
                 {questions.length ? "Try a different search or clear your filters." : "Check back soon for new problems to solve."}
               </Typography>
               {questions.length > 0 && (
@@ -552,7 +559,7 @@ const Problems = () => {
             <Stack alignItems="center" sx={{ mt: 4 }}>
               <Pagination
                 count={pageCount}
-                page={page}
+                page={currentPage}
                 onChange={(_, nextPage) => {
                   setPage(nextPage);
                   document.getElementById("problem-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
