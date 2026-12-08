@@ -26,6 +26,7 @@ const discussSlice = createSlice({
         loading: false, // Loading state for any async action
         error: null, // Error message if an action fails
         totalPages: 0, // For pagination purposes
+        totalDiscussions: 0,
     },
     reducers: {
         // You can add other reducers here if you need to manage other states locally
@@ -41,6 +42,7 @@ const discussSlice = createSlice({
                 state.loading = false; // Turn off loading state
                 state.discussions = action.payload.topics || []; // Save discussions to state
                 state.totalPages = action.payload.pages || 0; // Save total number of pages for pagination
+                state.totalDiscussions = action.payload.total || 0;
             })
             .addCase(fetchDiscussions.rejected, (state, action) => {
                 state.loading = false; // Turn off loading
