@@ -41,15 +41,17 @@ export default function SignUp() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (data.password !== data.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
     setIsLoading(true);
     try {
-      console.log(data);
       const res = await registerUser(data);
       toast.success(res?.data?.message);
       navigate("/login");
-      setIsLoading(true);
     } catch (err) {
-      toast.error(err.response.data?.message);
+      toast.error(err?.response?.data?.message || "Unable to create account. Please check your connection and try again.");
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +106,7 @@ export default function SignUp() {
               type="password"
               id={"password"}
               onChange={(e) => setData({ ...data, password: e.target.value })}
-              autoComplete="current-password"
+              autoComplete="new-password"
             />
             <TextField
               margin="normal"
@@ -129,11 +131,11 @@ export default function SignUp() {
               name={"email"}
               autoComplete="email"
               onChange={(e) => setData({ ...data, email: e.target.value })}
-              autoFocus
             />
             {isLoading ? (
               <Button
                 type="submit"
+                disabled={isLoading}
                 fullWidth
                 variant="contained"
                 style={{
