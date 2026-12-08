@@ -7,17 +7,11 @@ export const getStoredUser = () => {
 
     const user = JSON.parse(storedUser);
     if (!user || typeof user !== "object" || Array.isArray(user)) {
-      throw new Error("Stored user data is invalid");
+      return null;
     }
 
     return user;
   } catch {
-    try {
-      localStorage.removeItem("user");
-      localStorage.removeItem("token");
-    } catch {
-      // Storage may be unavailable; callers can still treat the user as signed out.
-    }
     return null;
   }
 };
