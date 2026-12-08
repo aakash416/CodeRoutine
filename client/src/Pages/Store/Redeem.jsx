@@ -30,6 +30,7 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import RedeemRoundedIcon from "@mui/icons-material/RedeemRounded";
+import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import ShoppingBagRoundedIcon from "@mui/icons-material/ShoppingBagRounded";
 import SortRoundedIcon from "@mui/icons-material/SortRounded";
@@ -232,6 +233,26 @@ const Redeem = () => {
                   }}
                 >
                   Premium plans
+                </Button>
+                <Button
+                  component={RouterLink}
+                  to="/settings/orders"
+                  variant="outlined"
+                  startIcon={<ReceiptLongRoundedIcon />}
+                  sx={{
+                    minHeight: 46,
+                    px: 2.25,
+                    color: "#fff",
+                    borderColor: "rgba(255,255,255,.42)",
+                    borderRadius: 2.5,
+                    fontWeight: 750,
+                    "&:hover": {
+                      borderColor: "#fff",
+                      bgcolor: "rgba(255,255,255,.08)",
+                    },
+                  }}
+                >
+                  My orders
                 </Button>
               </Stack>
             </Box>
