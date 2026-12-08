@@ -253,7 +253,7 @@ function NavBar() {
                       onClick={handleOpenInterviewMenu}
                       sx={{
                         my: 2,
-                        color: "white",
+                        color: "text.primary",
                         display: "flex",
                         alignItems: "center",
                       }}
@@ -297,7 +297,7 @@ function NavBar() {
                     component={Link}
                     to={page.path}
                     onClick={handleCloseNavMenu}
-                    sx={{ my: 2, color: "white", display: "block" }}
+                    sx={{ my: 2, color: "text.primary", display: "block" }}
                   >
                     {page.name}
                   </Button>
@@ -403,7 +403,7 @@ function NavBar() {
               <Typography
                 component={Link}
                 to={"/login"}
-                sx={{ margin: "8px", color: "white", textDecoration: "none" }}
+                sx={{ margin: "8px", color: "text.primary", textDecoration: "none" }}
               >
                 LOGIN
               </Typography>
