@@ -24,6 +24,7 @@ const discussSlice = createSlice({
         discussions: [],
         selectedDiscussion: null, // Current selected discussion
         loading: false, // Loading state for any async action
+        fetching: false, // Loading state for the discussion feed
         error: null, // Error message if an action fails
         totalPages: 0, // For pagination purposes
         totalDiscussions: 0,
@@ -35,17 +36,20 @@ const discussSlice = createSlice({
         builder
             // Handle fetch discussions
             .addCase(fetchDiscussions.pending, (state) => {
-                state.loading = true; // Set loading state when the fetch starts
+                state.loading = true;
+                state.fetching = true; // Set loading state when the fetch starts
                 state.error = null; // Reset error state
             })
             .addCase(fetchDiscussions.fulfilled, (state, action) => {
-                state.loading = false; // Turn off loading state
+                state.loading = false;
+                state.fetching = false; // Turn off loading state
                 state.discussions = action.payload.topics || []; // Save discussions to state
                 state.totalPages = action.payload.pages || 0; // Save total number of pages for pagination
                 state.totalDiscussions = action.payload.total || 0;
             })
             .addCase(fetchDiscussions.rejected, (state, action) => {
-                state.loading = false; // Turn off loading
+                state.loading = false;
+                state.fetching = false; // Turn off loading
                 state.error = action.payload; // Save error message
             })
 
