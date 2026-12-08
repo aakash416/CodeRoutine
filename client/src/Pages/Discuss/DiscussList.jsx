@@ -51,7 +51,7 @@ const DiscussList = ({ discussion: initialDiscussion }) => {
         .replace(/<[^>]*>/g, " ")
         .replace(/&nbsp;/g, " ")
         .replace(/&amp;/g, "&")
-        .replace(/\\s+/g, " ")
+        .replace(/\s+/g, " ")
         .trim(),
     [discussion?.content]
   );
