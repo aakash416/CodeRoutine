@@ -96,3 +96,23 @@ html[data-theme="dark"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+html[data-theme="dark"] .ql-toolbar.ql-snow,
+html[data-theme="dark"] .ql-container.ql-snow {
+  border-color: #354258;
+  background-color: #151e2d;
+  color: #edf2fb;
+}
+
+html[data-theme="dark"] .ql-snow .ql-stroke {
+  stroke: #c0cbdb;
+}
+
+html[data-theme="dark"] .ql-snow .ql-fill {
+  fill: #c0cbdb;
+}
+
+html[data-theme="dark"] .ql-snow .ql-picker {
+  color: #c0cbdb;
+}
