@@ -1,145 +1,248 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import ThumbUpIcon from "@mui/icons-material/ThumbUp";
+import React, { useMemo, useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import ReactTimeAgo from "react-time-ago";
 import {
-  ListItem,
-  ListItemText,
-  ListItemAvatar,
   Avatar,
-  Typography,
   Box,
+  Button,
+  Chip,
+  IconButton,
+  Paper,
+  Stack,
+  Tooltip,
+  Typography,
 } from "@mui/material";
+import ThumbUpRoundedIcon from "@mui/icons-material/ThumbUpRounded";
+import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import getCuteAvatar from "../../Config/getCuteAvatar";
 import { ContextStore } from "../../Context/ContextStore";
 import IsLogin from "../../Component/IsLogin";
-import { useDispatch } from "react-redux";
 import { addLikeOrRemoveLike } from "../../features/discuss/discussAction";
-const DiscussList = (props) => {
-  const navagate = useNavigate();
-  const { userData } = ContextStore();
-  const [discussion, setDiscussion] = useState(props?.discussion);
-  const [loginDialogOpen, setLoginDialogOpen] = useState(false); // New state
-  const [likeorComment, setisLikeorComment] = useState(null);
-  const userLikes = discussion?.likes.includes(userData?._id);
 
+const DiscussList = ({ discussion: initialDiscussion }) => {
   const dispatch = useDispatch();
-  const handleLike = async () => {
+  const navigate = useNavigate();
+  const { userData } = ContextStore();
+  const [loginDialogOpen, setLoginDialogOpen] = useState(false);
+  const [loginMessage, setLoginMessage] = useState("");
+  const discussion =
+    useSelector((state) =>
+      state.discussions?.discussions?.find(
+        (item) => item?._id === initialDiscussion?._id
+      )
+    ) || initialDiscussion;
+
+  const likes = Array.isArray(discussion?.likes) ? discussion.likes : [];
+  const userLikes = likes.some(
+    (like) => String(like?._id || like) === String(userData?._id)
+  );
+  const tags = useMemo(() => {
+    if (Array.isArray(discussion?.tags)) return discussion.tags;
+    return typeof discussion?.tags === "string"
+      ? discussion.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
+      : [];
+  }, [discussion?.tags]);
+
+  const plainContent = useMemo(
+    () =>
+      String(discussion?.content || "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/\\s+/g, " ")
+        .trim(),
+    [discussion?.content]
+  );
+  const createdAt = discussion?.createdAt
+    ? new Date(discussion.createdAt)
+    : null;
+  const hasValidDate =
+    createdAt && Number.isFinite(createdAt.getTime());
+
+  const handleLike = (event) => {
+    event.stopPropagation();
+    if (!userData?._id) {
+      setLoginMessage("Sign in to like this discussion.");
+      setLoginDialogOpen(true);
+      return;
+    }
     dispatch(addLikeOrRemoveLike(discussion?._id));
   };
 
+  const openDiscussion = () => navigate("/discuss/" + discussion?._id);
+  const authorName = discussion?.author?.userName || "CodeRoutine member";
+
   return (
-    <ListItem
-      button
+    <Paper
+      component="article"
+      elevation={0}
       sx={{
-        borderBottom: "1px solid #e0e0e0",
+        p: { xs: 2, sm: 2.5, md: 3 },
+        border: 1,
+        borderColor: "divider",
+        borderRadius: 4,
+        transition: "transform .18s ease, box-shadow .18s ease, border-color .18s ease",
         "&:hover": {
-          backgroundColor: "#f5f5f5",
+          transform: "translateY(-2px)",
+          borderColor: "primary.light",
+          boxShadow: "0 14px 32px rgba(22, 34, 65, .09)",
+        },
+        "&:focus-within": {
+          outline: "3px solid",
+          outlineColor: "primary.main",
+          outlineOffset: 2,
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&:hover": { transform: "none" },
         },
       }}
-      component="a"
-      divider
     >
-      <ListItemAvatar>
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        alignItems={{ xs: "stretch", sm: "flex-start" }}
+        spacing={{ xs: 1.5, sm: 2 }}
+      >
         <Avatar
-          alt={discussion?.author?.userName}
-          src={getCuteAvatar(discussion?.author?.userName)}
-          onClick={() => navagate(`/profile/${discussion?.author?.userName}`)}
-          aria-label="author"
-          sx={{
-            width: 30,
-            height: 30,
-            borderRadius: "50%",
-            cursor: "pointer",
-            "&:hover": {
-              backgroundColor: "rgba(0,0,0,0.1)",
-            },
-          }}
+          alt={authorName}
+          src={getCuteAvatar(authorName)}
+          sx={{ width: 42, height: 42, flexShrink: 0 }}
         />
-      </ListItemAvatar>
-      <ListItemText
-        primary={
+        <Box sx={{ minWidth: 0, flex: 1 }}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={0.75}
+          >
+            <Stack
+              direction="row"
+              alignItems="center"
+              flexWrap="wrap"
+              useFlexGap
+              spacing={1}
+            >
+              <Typography
+                component={RouterLink}
+                to={"/profile/" + (discussion?.author?.userName || "")}
+                sx={{ color: "text.primary", fontWeight: 750, textDecoration: "none", "&:hover": { color: "primary.main", textDecoration: "underline" } }}
+              >
+                {authorName}
+              </Typography>
+              {hasValidDate && (
+                <Typography component="span" variant="caption" color="text.secondary">
+                  <ReactTimeAgo date={createdAt} locale="en-US" />
+                </Typography>
+              )}
+            </Stack>
+            {tags.length > 0 && (
+              <Stack direction="row" useFlexGap flexWrap="wrap" spacing={0.75}>
+                {tags.slice(0, 3).map((tag) => (
+                  <Chip
+                    key={tag}
+                    label={tag}
+                    size="small"
+                    sx={{
+                      borderRadius: 1.5,
+                      color: "primary.main",
+                      bgcolor: "action.hover",
+                      fontWeight: 700,
+                      maxWidth: 150,
+                    }}
+                  />
+                ))}
+              </Stack>
+            )}
+          </Stack>
+
           <Typography
-            onClick={() => navagate(`${discussion._id}`)}
-            variant="body2"
-            color="textPrimary"
+            component={RouterLink}
+            to={"/discuss/" + discussion?._id}
             sx={{
-              cursor: "pointer",
-              "&:hover": {
-                textDecoration: "underline",
-              },
+              display: "inline-block",
+              mt: 1.25,
+              color: "text.primary",
+              fontSize: { xs: "1.03rem", sm: "1.12rem" },
+              lineHeight: 1.35,
+              fontWeight: 820,
+              letterSpacing: "-.02em",
+              textDecoration: "none",
+              "&:hover": { color: "primary.main" },
             }}
-            component="span"
           >
-            {discussion?.title}
+            {discussion?.title || "Untitled discussion"}
           </Typography>
-        }
-        secondary={
-          <Typography
-            component="div" // Changed from default <p> to <div>
+
+          {plainContent && (
+            <Typography
+              component="p"
+              variant="body2"
+              color="text.secondary"
+              sx={{
+                mt: 0.8,
+                lineHeight: 1.7,
+                display: "-webkit-box",
+                WebkitLineClamp: 3,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {plainContent}
+            </Typography>
+          )}
+
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
+            sx={{ mt: 1.75 }}
           >
-            <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
-              <Typography
-                variant="body2"
-                color="textSecondary"
+            <Tooltip title={userLikes ? "Remove your like" : "Like discussion"}>
+              <IconButton
+                onClick={handleLike}
+                aria-label={userLikes ? "Unlike discussion" : "Like discussion"}
+                size="small"
                 sx={{
-                  marginRight: 1,
-                  cursor: "pointer",
-                  "&:hover": {
-                    textDecoration: "underline",
-                  },
+                  borderRadius: 2,
+                  px: 1,
+                  color: userLikes ? "primary.main" : "text.secondary",
+                  bgcolor: userLikes ? "action.selected" : "transparent",
                 }}
-                onClick={() =>
-                  navagate(`/profile/${discussion?.author?.userName}`)
-                }
-                component="span"
               >
-                {discussion?.author?.userName}
-              </Typography>
-              <Typography
-                variant="body2"
-                color="textSecondary"
-                component="span"
-              >
-                Created at:{" "}
-                <ReactTimeAgo
-                  date={new Date(discussion?.createdAt).getTime()}
-                  locale="en-US"
-                />
-              </Typography>
-            </Box>
-          </Typography>
-        }
-      />
-      <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
-        <ThumbUpIcon
-          fontSize="small"
-          color="action"
-          aria-label="like"
-          onClick={handleLike}
-          style={{ cursor: "pointer" }}
-          sx={{
-            color: userLikes ? "#0247FE" : "gray",
-            "&:hover": {
-              color: userLikes ? "gray" : "#0247FE",
-            },
-          }}
-        />
-        <Typography
-          variant="body2"
-          color="gray"
-          style={{ cursor: "pointer" }}
-          component="span"
-        >
-          {discussion?.likes?.length > 0 && discussion?.likes?.length}
-        </Typography>
-      </Box>
+                <ThumbUpRoundedIcon fontSize="small" />
+                <Typography component="span" variant="body2" sx={{ ml: 0.75, fontWeight: 700 }}>
+                  {likes.length}
+                </Typography>
+              </IconButton>
+            </Tooltip>
+            <Button
+              onClick={openDiscussion}
+              size="small"
+              startIcon={<ChatBubbleOutlineRoundedIcon />}
+              sx={{ color: "text.secondary", textTransform: "none", fontWeight: 700 }}
+            >
+              {Array.isArray(discussion?.comments) ? discussion.comments.length : 0} replies
+            </Button>
+            <Button
+              onClick={openDiscussion}
+              size="small"
+              sx={{ ml: "auto", textTransform: "none", fontWeight: 750 }}
+            >
+              Join conversation
+            </Button>
+          </Stack>
+        </Box>
+      </Stack>
+
       <IsLogin
         setLoginDialogOpen={setLoginDialogOpen}
         loginDialogOpen={loginDialogOpen}
-        message={likeorComment}
+        message={loginMessage}
       />
-    </ListItem>
+    </Paper>
   );
 };
 
