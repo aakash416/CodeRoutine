@@ -12,7 +12,6 @@ import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import AdbIcon from "@mui/icons-material/Adb";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
@@ -84,13 +83,16 @@ function NavBar() {
   };
 
   return (
-    <AppBar position="static" color="default" sx={{ bgcolor: "background.paper", color: "text.primary", borderBottom: 1, borderColor: "divider", boxShadow: "0 2px 12px rgba(18,30,54,.08)" }}>
+    <AppBar position="static" color="default" sx={{ bgcolor: "background.paper", color: "text.primary", borderBottom: 1, borderColor: "divider", boxShadow: "0 2px 14px rgba(0,0,0,.1)" }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <Avatar
-            alt="codeRoutineLogo"
+            component={Link}
+            to="/"
+            aria-label="CodeRoutine home"
+            alt="CodeRoutine"
             src={codeRoutineLogo}
-            sx={{ width: 56, height: 56 }}
+            sx={{ width: { xs: 40, md: 48 }, height: { xs: 40, md: 48 }, flexShrink: 0 }}
             variant="square"
           />
           <Typography
@@ -98,7 +100,7 @@ function NavBar() {
             to="/"
             sx={{
               mr: 2,
-              display: { xs: "none", md: "flex" },
+              display: { xs: "none", lg: "flex" },
               fontFamily: "monospace",
               fontWeight: 700,
               letterSpacing: ".3rem",
@@ -106,14 +108,14 @@ function NavBar() {
               textDecoration: "none",
             }}
           >
-            CODEROUTINE
+            CodeRoutine
           </Typography>
 
-          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+          <Box sx={{ flexGrow: 0, display: { xs: "flex", lg: "none" } }}>
             <IconButton
               size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
+              aria-label="Open navigation menu"
+              aria-controls="mobile-navigation-menu"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
               color="inherit"
@@ -121,7 +123,7 @@ function NavBar() {
               <MenuIcon />
             </IconButton>
             <Menu
-              id="menu-appbar"
+              id="mobile-navigation-menu"
               anchorEl={anchorElNav}
               anchorOrigin={{
                 vertical: "bottom",
@@ -135,7 +137,7 @@ function NavBar() {
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
               sx={{
-                display: { xs: "block", md: "none" },
+                display: { xs: "block", lg: "none" },
               }}
             >
               {pages
@@ -174,9 +176,22 @@ function NavBar() {
                     </MenuItem>
                   )
                 )}
+              {!userData?.userName && [
+                { label: "Sign up", path: "/signup" },
+                { label: "Log in", path: "/login" },
+              ].map((item) => (
+                <MenuItem
+                  key={item.path}
+                  component={Link}
+                  to={item.path}
+                  onClick={handleCloseNavMenu}
+                  sx={{ display: { xs: "block", sm: "none" } }}
+                >
+                  {item.label}
+                </MenuItem>
+              ))}
             </Menu>
           </Box>
-          <AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
           <Typography
             variant="h5"
             noWrap
@@ -184,18 +199,19 @@ function NavBar() {
             to="/"
             sx={{
               mr: 2,
-              display: { xs: "flex", md: "none" },
+              display: { xs: "flex", lg: "none" },
               flexGrow: 1,
+              minWidth: 0,
               fontFamily: "monospace",
               fontWeight: 700,
-              letterSpacing: ".3rem",
+              letterSpacing: { xs: ".06rem", sm: ".14rem" },
               color: "inherit",
               textDecoration: "none",
             }}
           >
-            CODEROUTINE
+            CodeRoutine
           </Typography>
-          <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+          <Box sx={{ flexGrow: 1, display: { xs: "none", lg: "flex" } }}>
             {pages
               .filter(
                 (page) =>
@@ -309,7 +325,7 @@ function NavBar() {
           </Box>
           {userData?.userName ? (
             <Box sx={{ flexGrow: 0 }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1, sm: 1.5 } }}>
                 <Badge
                   color="error"
                   variant="dot"
@@ -333,7 +349,7 @@ function NavBar() {
               </Box>
               <Menu
                 sx={{ mt: "45px" }}
-                id="menu-appbar"
+                id="profile-menu"
                 anchorEl={anchorElUser}
                 anchorOrigin={{
                   vertical: "top",
@@ -392,21 +408,14 @@ function NavBar() {
             </Box>
           ) : (
             <>
-              <Typography
-                component={Link}
-                to={"/signup"}
-                sx={{ margin: "8px", color: "text.primary", textDecoration: "none" }}
-              >
-                SIGNUP
-              </Typography>
-              <Typography sx={{ color: "text.secondary" }}>or</Typography>
-              <Typography
-                component={Link}
-                to={"/login"}
-                sx={{ margin: "8px", color: "text.primary", textDecoration: "none" }}
-              >
-                LOGIN
-              </Typography>
+              <Box sx={{ display: { xs: "none", sm: "flex" }, alignItems: "center", gap: 0.75, ml: 0.5 }}>
+                <Button component={Link} to="/signup" size="small" sx={{ minWidth: 0, px: 1 }}>
+                  Sign up
+                </Button>
+                <Button component={Link} to="/login" size="small" variant="contained" sx={{ minWidth: 0, px: 1.5 }}>
+                  Log in
+                </Button>
+              </Box>
             </>
           )}
         </Toolbar>
