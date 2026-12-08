@@ -1,107 +1,309 @@
-import React from "react";
-import { Typography, Card, CardContent, Box } from "@mui/material";
-const Description = ({ isLoading, error, problem }) => {
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
+import React, { useMemo } from "react";
+import {
+  Box,
+  Chip,
+  Divider,
+  Paper,
+  Skeleton,
+  Stack,
+  Typography,
+} from "@mui/material";
+import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
+import MemoryRoundedIcon from "@mui/icons-material/MemoryRounded";
 
-  if (error) {
-    return <div>Error: {error?.message}</div>;
-  }
-  const getDifficultyColor = (difficulty) => {
-    switch (difficulty) {
-      case "Easy":
-        return "green";
-      case "Medium":
-        return "orange";
-      case "Hard":
-        return "red";
-      default:
-        return "black";
-    }
-  };
+const formatConstraint = (constraint) =>
+  String(constraint ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*[-*•]\s*/, "").trim())
+    .filter(Boolean);
 
-  return (
-    <div
-      style={{
-        backgroundColor: "#262626",
-        width: "50%",
-        overflow: "auto",
+const ExampleBlock = ({ testCase, index }) => (
+  <Paper
+    elevation={0}
+    sx={{
+      mt: 1.5,
+      overflow: "hidden",
+      border: "1px solid #e4e9f1",
+      borderRadius: 2.5,
+      bgcolor: "#f8faff",
+    }}
+  >
+    <Box
+      sx={{
+        px: 1.75,
+        py: 1,
+        borderBottom: "1px solid #e7ebf2",
+        color: "#526078",
+        fontSize: ".78rem",
+        fontWeight: 750,
       }}
     >
-      <Card
+      Example {index + 1}
+    </Box>
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+        gap: 1.5,
+        p: 1.75,
+      }}
+    >
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 700 }}>
+          INPUT
+        </Typography>
+        <Box
+          component="pre"
+          sx={{
+            m: 0,
+            mt: 0.5,
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+            fontSize: ".82rem",
+            color: "#25364f",
+          }}
+        >
+          {testCase?.input || "—"}
+        </Box>
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 700 }}>
+          OUTPUT
+        </Typography>
+        <Box
+          component="pre"
+          sx={{
+            m: 0,
+            mt: 0.5,
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+            fontSize: ".82rem",
+            color: "#147d50",
+          }}
+        >
+          {testCase?.output || "—"}
+        </Box>
+      </Box>
+      {testCase?.explanation && (
+        <Typography
+          variant="body2"
+          sx={{
+            gridColumn: "1 / -1",
+            color: "#63718a",
+            lineHeight: 1.7,
+            whiteSpace: "pre-line",
+          }}
+        >
+          {testCase.explanation}
+        </Typography>
+      )}
+    </Box>
+  </Paper>
+);
+
+const Description = ({ isLoading, error, problem }) => {
+  const examples = useMemo(() => {
+    if (Array.isArray(problem?.sampleTestCases)) return problem.sampleTestCases;
+    if (Array.isArray(problem?.examples)) return problem.examples;
+    return [];
+  }, [problem?.sampleTestCases, problem?.examples]);
+  const constraints = useMemo(
+    () => formatConstraint(problem?.constraints),
+    [problem?.constraints]
+  );
+
+  if (isLoading && !problem) {
+    return (
+      <Box sx={{ p: { xs: 2.5, md: 3.5 } }}>
+        <Skeleton variant="text" width="62%" height={38} />
+        <Skeleton variant="text" width="34%" />
+        <Skeleton variant="rounded" height={110} sx={{ mt: 3 }} />
+        <Skeleton variant="text" width="48%" sx={{ mt: 3 }} />
+        <Skeleton variant="rounded" height={150} sx={{ mt: 1 }} />
+      </Box>
+    );
+  }
+
+  if (error && !problem) {
+    return (
+      <Box role="alert" sx={{ p: 3, color: "#a12e42" }}>
+        <Typography sx={{ fontWeight: 750 }}>Problem unavailable</Typography>
+        <Typography variant="body2" sx={{ mt: 0.5 }}>
+          {typeof error === "string" ? error : error?.message}
+        </Typography>
+      </Box>
+    );
+  }
+
+  return (
+    <Box
+      component="article"
+      aria-labelledby="problem-statement-title"
+      sx={{
+        p: { xs: 2.25, sm: 3, lg: 3.5 },
+        color: "#1d2d45",
+      }}
+    >
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        spacing={1}
+        sx={{ mb: 1.5 }}
+      >
+        <Typography
+          variant="overline"
+          sx={{ color: "#738198", fontWeight: 800, letterSpacing: ".13em" }}
+        >
+          PROBLEM STATEMENT
+        </Typography>
+        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+          {problem?.timeLimit && (
+            <Chip
+              size="small"
+              icon={<AccessTimeRoundedIcon />}
+              label={problem.timeLimit + " ms"}
+              variant="outlined"
+              sx={{
+                color: "#63718a",
+                borderColor: "#e1e6ee",
+                "& .MuiChip-icon": { color: "#8290a5" },
+              }}
+            />
+          )}
+          {problem?.memoryLimit && (
+            <Chip
+              size="small"
+              icon={<MemoryRoundedIcon />}
+              label={problem.memoryLimit + " MB"}
+              variant="outlined"
+              sx={{
+                color: "#63718a",
+                borderColor: "#e1e6ee",
+                "& .MuiChip-icon": { color: "#8290a5" },
+              }}
+            />
+          )}
+        </Stack>
+      </Stack>
+
+      <Typography
+        id="problem-statement-title"
+        component="h2"
         sx={{
-          maxWidth: 800,
-          margin: "auto",
-          mt: 4,
-          backgroundColor: "#262626",
-          color: "#ffffff",
+          fontSize: { xs: "1.35rem", sm: "1.55rem" },
+          fontWeight: 800,
+          letterSpacing: "-.025em",
+          lineHeight: 1.25,
         }}
       >
-        <CardContent>
-          <Typography variant="h4" component="div" gutterBottom>
-            {problem?.title}
-          </Typography>
-          <Typography
-            variant="subtitle1"
-            component="div"
-            gutterBottom
-            sx={{ color: getDifficultyColor(problem?.difficulty) }}
-          >
-            Difficulty: {problem?.difficulty}
-          </Typography>
-          <Typography variant="body1" paragraph>
-            {problem?.description}
-          </Typography>
-          <Typography variant="h6" component="div" gutterBottom>
-            Example:
-          </Typography>
-          {problem?.examples?.map((example, index) => (
-            <Box
-              p={2}
-              borderRadius={1}
-              mb={2}
-              key={index}
-              sx={{
-                backgroundColor: "#3c3b3b",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <Typography variant="body" gutterBottom>
-                Input: {example?.input}
-              </Typography>
-              <Typography variant="body" gutterBottom>
-                Output: {example?.output}
-              </Typography>
-              {example?.explanation && (
-                <Typography variant="body" gutterBottom>
-                  Explanation:
-                  {example.explanation.split(/Step\s/).map((line, index) => (
-                    <div key={index}>
-                      {line.trim() && `Step ${line.trim()}`} <br />
-                    </div>
-                  ))}
-                </Typography>
-              )}
-            </Box>
-          ))}
+        {problem?.title || "Problem"}
+      </Typography>
 
-          <Typography variant="h6" component="div" gutterBottom>
-            Constraints:
+      <Typography
+        component="div"
+        sx={{
+          mt: 2,
+          color: "#42516a",
+          lineHeight: 1.8,
+          fontSize: ".96rem",
+          whiteSpace: "pre-line",
+          overflowWrap: "anywhere",
+        }}
+      >
+        {problem?.description || "No problem description is available yet."}
+      </Typography>
+
+      {(problem?.inputFormat || problem?.outputFormat) && (
+        <Paper
+          elevation={0}
+          sx={{
+            mt: 2.5,
+            p: 2,
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+            gap: 2,
+            borderRadius: 2.5,
+            bgcolor: "#f5f7fb",
+            border: "1px solid #e6ebf2",
+          }}
+        >
+          {problem?.inputFormat && (
+            <Box>
+              <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 800 }}>
+                INPUT FORMAT
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 0.4, color: "#42516a", lineHeight: 1.65 }}>
+                {problem.inputFormat}
+              </Typography>
+            </Box>
+          )}
+          {problem?.outputFormat && (
+            <Box>
+              <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 800 }}>
+                OUTPUT FORMAT
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 0.4, color: "#42516a", lineHeight: 1.65 }}>
+                {problem.outputFormat}
+              </Typography>
+            </Box>
+          )}
+        </Paper>
+      )}
+
+      <Box sx={{ mt: 3 }}>
+        <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 800 }}>
+          Examples
+        </Typography>
+        {examples.length ? (
+          examples.map((testCase, index) => (
+            <ExampleBlock
+              key={testCase?._id || index}
+              testCase={testCase}
+              index={index}
+            />
+          ))
+        ) : (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            No sample examples have been added.
           </Typography>
-          <Typography variant="body2" component="ul" sx={{ ml: 4 }}>
-            {problem?.constraints}
-            <li>
-              1 ≤ nums.length ≤ 10<sup>4</sup>
-            </li>
-            <li>
-              -10<sup>9</sup> ≤ nums[i] ≤ 10<sup>9</sup>
-            </li>
+        )}
+      </Box>
+
+      <Divider sx={{ my: 3 }} />
+
+      <Box>
+        <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 800 }}>
+          Constraints
+        </Typography>
+        {constraints.length ? (
+          <Box
+            component="ul"
+            sx={{
+              mt: 1,
+              mb: 0,
+              pl: 2.5,
+              color: "#526078",
+              "& li": { mb: 0.7, lineHeight: 1.65 },
+            }}
+          >
+            {constraints.map((constraint, index) => (
+              <li key={index}>
+                <Typography component="span" variant="body2">
+                  {constraint}
+                </Typography>
+              </li>
+            ))}
+          </Box>
+        ) : (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            No constraints have been added.
           </Typography>
-        </CardContent>
-      </Card>
-    </div>
+        )}
+      </Box>
+    </Box>
   );
 };
 
