@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter } from "react-router-dom";
+import { Box } from "@mui/material";
 import NavBar from "./Component/AppBar/NavBar";
 import { Store } from "./Context/ContextStore";
 import { ToastContainer } from "react-toastify";
@@ -22,14 +23,16 @@ const ThemedAppContent = () => {
   const { themeMode } = useThemeContext();
 
   return (
-    <>
+    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <NavBar />
-          <ToastContainer position="top-right" theme={themeMode} />
-          <ScrollToTop />
-          <ScrollToTopButton />
-          <AppRoutes />
+      <ToastContainer position="top-right" theme={themeMode} />
+      <ScrollToTop />
+      <ScrollToTopButton />
+      <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
+        <AppRoutes />
+      </Box>
       <CopyRight />
-    </>
+    </Box>
   );
 };
 
