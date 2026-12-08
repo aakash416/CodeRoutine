@@ -237,7 +237,7 @@ function Explore() {
           <Box>
             <Typography
               variant="overline"
-              sx={{ color: "#2456d7", fontWeight: 800, letterSpacing: ".14em" }}
+              sx={{ color: "primary.main", fontWeight: 800, letterSpacing: ".14em" }}
             >
               THE EXPLORE LIBRARY
             </Typography>
@@ -254,7 +254,7 @@ function Explore() {
             >
               Pick a path. Start growing.
             </Typography>
-            <Typography sx={{ mt: 1, color: "#63718a" }}>
+            <Typography sx={{ mt: 1, color: "text.secondary" }}>
               Browse interview guides, core concepts, and company prep.
             </Typography>
           </Box>
@@ -265,7 +265,8 @@ function Explore() {
             sx={{
               width: { xs: "100%", md: 380 },
               maxWidth: "100%",
-              border: "1px solid #dce3ee",
+              border: 1,
+              borderColor: "divider",
               borderRadius: 3,
               bgcolor: "background.paper",
             }}
@@ -280,7 +281,7 @@ function Explore() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchRoundedIcon sx={{ color: "#7b879a" }} />
+                    <SearchRoundedIcon sx={{ color: "text.secondary" }} />
                   </InputAdornment>
                 ),
               }}
@@ -311,7 +312,7 @@ function Explore() {
               color={selectedCategory === category ? "primary" : "default"}
               variant={selectedCategory === category ? "filled" : "outlined"}
               sx={{
-                bgcolor: selectedCategory === category ? undefined : "white",
+                bgcolor: selectedCategory === category ? undefined : "background.paper",
                 fontWeight: selectedCategory === category ? 700 : 500,
               }}
             />
@@ -328,18 +329,20 @@ function Explore() {
                   flexDirection: "column",
                   height: "100%",
                   overflow: "hidden",
-                  border: "1px solid #e4e9f2",
+                  border: 1,
+                  borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
-                  boxShadow: "0 4px 16px rgba(24,42,72,.04)",
+                  boxShadow: "0 4px 16px rgba(0,0,0,.06)",
                   transition: "transform .2s ease, box-shadow .2s ease, border-color .2s ease",
                   "&:hover": {
                     transform: "translateY(-5px)",
-                    borderColor: "#b9caff",
-                    boxShadow: "0 18px 36px rgba(24,42,72,.12)",
+                    borderColor: "primary.main",
+                    boxShadow: "0 18px 36px rgba(0,0,0,.14)",
                   },
                   "&:focus-within": {
-                    outline: "3px solid #2456d7",
+                    outline: "3px solid",
+                    outlineColor: "primary.main",
                     outlineOffset: 3,
                   },
                   "@media (prefers-reduced-motion: reduce)": {
@@ -387,8 +390,8 @@ function Explore() {
                         label={item.category}
                         size="small"
                         sx={{
-                          color: "#2456d7",
-                          bgcolor: "#edf2ff",
+                          color: "primary.main",
+                          bgcolor: "action.hover",
                           fontWeight: 700,
                         }}
                       />
@@ -398,8 +401,8 @@ function Explore() {
                         size="small"
                         variant="outlined"
                         sx={{
-                          color: "#526078",
-                          borderColor: "#dce3ee",
+                          color: "text.secondary",
+                          borderColor: "divider",
                           "& .MuiChip-icon": { color: "#d28b00" },
                         }}
                       />
@@ -422,7 +425,7 @@ function Explore() {
                       direction="row"
                       alignItems="center"
                       justifyContent="space-between"
-                      sx={{ mt: "auto", pt: 2.5, color: "#2456d7" }}
+                      sx={{ mt: "auto", pt: 2.5, color: "primary.main" }}
                     >
                       <Typography variant="body2" sx={{ fontWeight: 700 }}>
                         Explore path
@@ -441,12 +444,13 @@ function Explore() {
                 sx={{
                   p: { xs: 3, sm: 5 },
                   textAlign: "center",
-                  border: "1px dashed #cbd5e1",
+                  border: "1px dashed",
+                  borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
                 }}
               >
-                <SearchRoundedIcon sx={{ color: "#7b879a", fontSize: 36 }} />
+                <SearchRoundedIcon sx={{ color: "text.secondary", fontSize: 36 }} />
                 <Typography variant="h6" sx={{ mt: 1, fontWeight: 700 }}>
                   No paths match your search
                 </Typography>
