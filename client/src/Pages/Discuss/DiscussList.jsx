@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import ReactTimeAgo from "react-time-ago";
 import {
-  Avatar,
   Box,
   Button,
   Chip,
@@ -16,7 +15,7 @@ import ThumbUpRoundedIcon from "@mui/icons-material/ThumbUpRounded";
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import getCuteAvatar from "../../Config/getCuteAvatar";
+import UserAvatar from "../../Component/UserAvatar";
 import { ContextStore } from "../../Context/ContextStore";
 import IsLogin from "../../Component/IsLogin";
 import { addLikeOrRemoveLike } from "../../features/discuss/discussAction";
@@ -105,10 +104,12 @@ const DiscussList = ({ discussion: initialDiscussion }) => {
         alignItems={{ xs: "stretch", sm: "flex-start" }}
         spacing={{ xs: 1.5, sm: 2 }}
       >
-        <Avatar
-          alt={authorName}
-          src={getCuteAvatar(authorName)}
-          sx={{ width: 42, height: 42, flexShrink: 0 }}
+        <UserAvatar
+          userName={authorName}
+          src={discussion?.author?.profile?.picture}
+          component={RouterLink}
+          to={"/profile/" + (discussion?.author?.userName || "")}
+          size={42}
         />
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Stack

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ContextStore } from "../../Context/ContextStore";
 import {
-  Avatar,
   Box,
   Typography,
   ListItem,
@@ -13,7 +12,8 @@ import {
   Button,
   TextField,
 } from "@mui/material";
-import getCuteAvatar from "../../Config/getCuteAvatar";
+import { Link as RouterLink } from "react-router-dom";
+import UserAvatar from "../../Component/UserAvatar";
 import ReactTimeAgo from "react-time-ago";
 import ThumbUpIcon from "@mui/icons-material/ThumbUp";
 import SendIcon from "@mui/icons-material/Send";
@@ -100,18 +100,12 @@ const Reply = ({ topicId, commentId, reply }) => {
       {reply ? (
         <Box display="flex" gap={1} width="100%">
           <ListItemAvatar>
-            <Avatar
-              alt={reply.author.userName}
-              src={getCuteAvatar(reply.author.userName)}
-              sx={{
-                width: 30,
-                height: 30,
-                borderRadius: "50%",
-                cursor: "pointer",
-                "&:hover": {
-                  backgroundColor: "rgba(0,0,0,0.1)",
-                },
-              }}
+            <UserAvatar
+              userName={reply.author.userName}
+              src={reply.author.profile?.picture}
+              component={RouterLink}
+              to={"/profile/" + reply.author.userName}
+              size={30}
             />
           </ListItemAvatar>
           <ListItemText

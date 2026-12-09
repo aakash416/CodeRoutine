@@ -1,5 +1,4 @@
 import {
-  Avatar,
   Button,
   List,
   TextField,
@@ -12,7 +11,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import getCuteAvatar from "../../Config/getCuteAvatar";
+import UserAvatar from "../../Component/UserAvatar";
 import ReactTimeAgo from "react-time-ago";
 import ThumbUpIcon from "@mui/icons-material/ThumbUp";
 import CloseIcon from "@mui/icons-material/Close";
@@ -141,19 +140,10 @@ const Comment = ({ comment, topicId }) => {
           divider
         >
           <ListItemAvatar>
-            <Avatar
-              alt={comment?.author?.userName}
-              src={getCuteAvatar(comment?.author?.userName)}
-              aria-label="author"
-              sx={{
-                width: 30,
-                height: 30,
-                borderRadius: "50%",
-                cursor: "pointer",
-                "&:hover": {
-                  backgroundColor: "rgba(0,0,0,0.1)",
-                },
-              }}
+            <UserAvatar
+              userName={comment?.author?.userName}
+              src={comment?.author?.profile?.picture}
+              size={30}
               onClick={() => navigate(`/profile/${comment?.author?.userName}`)}
             />
           </ListItemAvatar>

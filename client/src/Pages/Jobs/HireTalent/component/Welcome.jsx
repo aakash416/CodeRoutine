@@ -1,7 +1,7 @@
 import React from "react";
-import { Avatar, Box, Button, Paper, Typography } from "@mui/material";
+import { Box, Button, Paper, Typography } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
-import getCuteAvatar from "../../../../Config/getCuteAvatar";
+import UserAvatar from "../../../../Component/UserAvatar";
 import { ContextStore } from "../../../../Context/ContextStore";
 
 function Welcome() {
@@ -36,19 +36,11 @@ function Welcome() {
         borderRadius="20px"
       >
         <Box display="flex" gap={2} alignItems="center" flexShrink={1}>
-          <Avatar
-            alt={userData?.userName}
-            src={getCuteAvatar(userData?.userName)}
+          <UserAvatar
+            userName={userData?.userName}
+            src={userData?.profilePicture || userData?.profile?.picture}
+            size={50}
             onClick={() => navigate(`/profile/${userData?.userName}`)}
-            sx={{
-              width: 50,
-              height: 50,
-              borderRadius: "50%",
-              cursor: "pointer",
-              "&:hover": {
-                backgroundColor: "rgba(0,0,0,0.1)",
-              },
-            }}
           />
           <Box>
             <Typography variant="h6" fontWeight="bold">

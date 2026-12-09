@@ -1,7 +1,7 @@
 import React from "react";
-import { Avatar, Box, Button, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
-import getCuteAvatar from "../../../../Config/getCuteAvatar";
+import UserAvatar from "../../../../Component/UserAvatar";
 import { ContextStore } from "../../../../Context/ContextStore";
 
 const WelcomePage = () => {
@@ -32,20 +32,11 @@ const WelcomePage = () => {
       gap={3}
     >
       <Box display="flex" gap={2} alignItems="center">
-        <Avatar
-          alt={userData?.userName}
-          src={getCuteAvatar(userData?.userName)}
+        <UserAvatar
+          userName={userData?.userName}
+          src={userData?.profilePicture || userData?.profile?.picture}
+          size={60}
           onClick={handleAvatarClick}
-          sx={{
-            width: 60,
-            height: 60,
-            borderRadius: "50%",
-            cursor: "pointer",
-            transition: "background-color 0.3s",
-            "&:hover": {
-              backgroundColor: "rgba(0, 0, 0, 0.1)",
-            },
-          }}
         />
         <Box>
           <Typography variant="h5" fontWeight="bold">

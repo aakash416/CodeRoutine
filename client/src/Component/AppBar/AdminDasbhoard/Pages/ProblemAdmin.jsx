@@ -7,7 +7,6 @@ import {
   TableHead,
   TableRow,
   Paper,
-  Avatar,
   Button,
   Typography,
   Box,
@@ -19,6 +18,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import RuleIcon from "@mui/icons-material/Rule";
+import UserAvatar from "../../../UserAvatar";
 
 function ProblemAdmin() {
   const [open, setOpen] = useState(false);
@@ -109,7 +109,7 @@ function ProblemAdmin() {
                 <TableCell
                   sx={{ display: "flex", alignItems: "center", gap: 1 }}
                 >
-                  <Avatar src={user.avatar} alt={user.username} />
+                  <UserAvatar userName={user.username} src={user.avatar} size={36} />
                   <Typography variant="body1">{user.username}</Typography>
                 </TableCell>
                 <TableCell>{user.email}</TableCell>
