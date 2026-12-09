@@ -1,145 +1,111 @@
 import React, { useState } from "react";
-import { Box, IconButton, Typography, Avatar } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
-import WorkIcon from "@mui/icons-material/Work";
-import SchoolIcon from "@mui/icons-material/School";
+import { Avatar, Box, Chip, IconButton, Stack, Typography } from "@mui/material";
+import EditRoundedIcon from "@mui/icons-material/EditRounded";
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
+import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
 import getCuteAvatar from "../../../Config/getCuteAvatar.js";
 import PersonalInfoDialog from "./PersonalInfoDialog.jsx";
 import { ContextStore } from "../../../Context/ContextStore.jsx";
 
-const PersonalInformation = (props) => {
+const PersonalInformation = ({ userProfile }) => {
   const initialState = {
-    firstName: props?.userProfile?.profile?.firstName || "",
-    lastName: props?.userProfile?.profile?.lastName || "",
-    headline: props?.userProfile?.profile?.headline || "",
-    currentPosition: props?.userProfile?.profile?.currentPosition || "",
-    education: props?.userProfile?.profile?.education || "",
-    city: props?.userProfile?.profile?.city || "",
-    gender: props?.userProfile?.profile?.gender || "",
-    country: props?.userProfile?.profile?.country || "",
+    firstName: userProfile?.profile?.firstName || "",
+    lastName: userProfile?.profile?.lastName || "",
+    headline: userProfile?.profile?.headline || "",
+    currentPosition: userProfile?.profile?.currentPosition || "",
+    education: userProfile?.profile?.education || "",
+    city: userProfile?.profile?.city || "",
+    gender: userProfile?.profile?.gender || "",
+    country: userProfile?.profile?.country || "",
   };
 
   const [isEditing, setIsEditing] = useState(false);
   const [personalInfo, setPersonalInfo] = useState(initialState);
   const [tempPersonalInfo, setTempPersonalInfo] = useState(initialState);
   const { userData } = ContextStore();
+  const isOwnProfile = userData?._id === userProfile?._id;
+
   const toggleEditing = () => {
     setTempPersonalInfo(personalInfo);
-    setIsEditing((prev) => !prev);
+    setIsEditing((previous) => !previous);
   };
 
-  const formatAddress = ({ city, country }) => {
-    return [city, country].filter(Boolean).join(", ");
-  };
+  const location = [personalInfo.city, personalInfo.country].filter(Boolean).join(", ");
+  const displayName =
+    [personalInfo.firstName, personalInfo.lastName].filter(Boolean).join(" ") ||
+    userProfile?.userName ||
+    "CodeRoutine member";
+
   return (
-    <>
+    <Box sx={{ px: { xs: 2, sm: 3, md: 4 }, pb: { xs: 2.5, sm: 3, md: 3.5 } }}>
       <PersonalInfoDialog
         isEditing={isEditing}
         toggleEditing={toggleEditing}
         tempPersonalInfo={tempPersonalInfo}
         setTempPersonalInfo={setTempPersonalInfo}
         setPersonalInfo={setPersonalInfo}
-        userId={props?.userProfile?._id}
-        experience={props?.userProfile?.experience}
-        education={props?.userProfile?.education}
+        userId={userProfile?._id}
+        experience={userProfile?.experience}
+        education={userProfile?.education}
       />
-      <Box
-        display="flex"
-        alignItems="flex-start"
-        justifyContent="space-between"
-        p={2}
-        sx={{ height: 50 }}
-      >
-        <Avatar
-          src={
-            props?.userProfile?.profile?.picture ||
-            getCuteAvatar(props?.userProfile?.userName)
-          }
-          alt={props?.userProfile?.profile?.firstName}
-          sx={{
-            width: 150,
-            height: 150,
-            position: "relative",
-            top: -120,
-            border: "4px solid #fff",
-          }}
-          component="span"
-        />
-        {userData?._id === props?.userProfile?._id && (
-          <IconButton
-            onClick={toggleEditing}
-            color="primary"
-            size="small"
-            aria-label="edit"
-            component="span"
-          >
-            <EditIcon />
-          </IconButton>
+
+      <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "flex-end" }} justifyContent="space-between" spacing={1.5}>
+        <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "flex-end" }} spacing={{ xs: 1.25, sm: 2 }}>
+          <Avatar
+            src={userProfile?.profile?.picture || getCuteAvatar(userProfile?.userName)}
+            alt={displayName}
+            sx={{
+              width: { xs: 88, sm: 104, md: 116 },
+              height: { xs: 88, sm: 104, md: 116 },
+              mt: { xs: -7, sm: -8 },
+              border: "4px solid",
+              borderColor: "background.paper",
+              bgcolor: "action.hover",
+              boxShadow: "0 8px 24px rgba(0,0,0,.16)",
+              flexShrink: 0,
+            }}
+          />
+          <Box sx={{ minWidth: 0, pb: { sm: 0.5 } }}>
+            <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap>
+              <Typography component="h1" sx={{ fontSize: { xs: "1.65rem", sm: "2rem", md: "2.25rem" }, lineHeight: 1.15, fontWeight: 850, letterSpacing: "-.045em", overflowWrap: "anywhere" }}>
+                {displayName}
+              </Typography>
+              {isOwnProfile && (
+                <IconButton
+                  onClick={toggleEditing}
+                  color="primary"
+                  size="small"
+                  aria-label="Edit personal information"
+                >
+                  <EditRoundedIcon fontSize="small" />
+                </IconButton>
+              )}
+            </Stack>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.35 }}>
+              @{userProfile?.userName || "member"}
+            </Typography>
+            {personalInfo.headline && (
+              <Typography sx={{ mt: 1, maxWidth: 650, lineHeight: 1.6 }}>
+                {personalInfo.headline}
+              </Typography>
+            )}
+          </Box>
+        </Stack>
+      </Stack>
+
+      <Stack direction="row" useFlexGap flexWrap="wrap" spacing={1} sx={{ mt: 2 }}>
+        {location && (
+          <Chip icon={<LocationOnRoundedIcon />} label={location} size="small" variant="outlined" sx={{ maxWidth: "100%", borderColor: "divider" }} />
         )}
-      </Box>
-      <Box
-        display="flex"
-        justifyContent={{ xs: "", sm: "space-between" }}
-        flexDirection={{ xs: "column", sm: "row" }}
-        p={2}
-        gap={1}
-      >
-        <Box display="flex" flexDirection="column" alignItems="flex-start">
-          <Typography
-            variant="h5"
-            sx={{ fontWeight: 600, color: "#212121" }}
-            component="span"
-            style={{ cursor: "pointer" }}
-          >
-            {personalInfo?.firstName} {personalInfo?.lastName}
-            {personalInfo.gender === "👦🏻 Male" && <span>👦🏻</span>}
-            {personalInfo.gender === "👧🏻 Female" && <span>👧🏻</span>}
-          </Typography>
-          <Typography variant="body1" style={{ maxWidth: "500px" }}>
-            {personalInfo.headline}
-          </Typography>
-          <Typography sx={{ color: "#6B7280" }} variant="body2">
-            {formatAddress(personalInfo)}
-          </Typography>
-        </Box>
-        <Box
-          display="flex"
-          flexDirection="column"
-          alignItems={{ xs: "flex-start", sm: "flex-end" }}
-        >
-          {personalInfo?.currentPosition && (
-            <Typography
-              variant="body1"
-              sx={{ color: "#6B7280" }}
-              component="span"
-              style={{ cursor: "pointer" }}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              gap={1}
-            >
-              <WorkIcon />
-              {personalInfo?.currentPosition}
-            </Typography>
-          )}
-          {personalInfo?.education && (
-            <Typography
-              variant="body1"
-              sx={{ color: "#6B7280" }}
-              component="span"
-              style={{ cursor: "pointer" }}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              gap={1}
-            >
-              <SchoolIcon />
-              {personalInfo?.education}
-            </Typography>
-          )}
-        </Box>
-      </Box>
-    </>
+        {personalInfo.currentPosition && (
+          <Chip icon={<WorkRoundedIcon />} label={personalInfo.currentPosition} size="small" variant="outlined" sx={{ maxWidth: "100%", borderColor: "divider", "& .MuiChip-label": { overflow: "hidden", textOverflow: "ellipsis" } }} />
+        )}
+        {personalInfo.education && (
+          <Chip icon={<SchoolRoundedIcon />} label={personalInfo.education} size="small" variant="outlined" sx={{ maxWidth: "100%", borderColor: "divider", "& .MuiChip-label": { overflow: "hidden", textOverflow: "ellipsis" } }} />
+        )}
+      </Stack>
+    </Box>
   );
 };
 
