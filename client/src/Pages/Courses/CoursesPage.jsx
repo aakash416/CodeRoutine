@@ -274,6 +274,46 @@ const CoursesPage = () => {
           </Box>
         </Paper>
 
+        <Paper
+          component={RouterLink}
+          to="/courses/data-structures-and-algorithms"
+          elevation={0}
+          sx={{
+            display: "block",
+            mt: { xs: 2.5, md: 3 },
+            p: { xs: 2.5, sm: 3.25 },
+            color: "#fff",
+            textDecoration: "none",
+            borderRadius: 3.5,
+            background: "linear-gradient(120deg, #182342 0%, #274a69 56%, #398c88 100%)",
+            transition: "transform .2s ease, box-shadow .2s ease",
+            "&:hover": { transform: "translateY(-3px)", boxShadow: "0 18px 36px rgba(26,54,76,.22)" },
+            "&:focus-visible": { outline: "3px solid", outlineColor: "primary.main", outlineOffset: 3 },
+            "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
+          }}
+        >
+          <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "center" }} justifyContent="space-between" spacing={2}>
+            <Stack direction="row" alignItems="flex-start" spacing={1.5}>
+              <Box sx={{ display: "grid", placeItems: "center", flexShrink: 0, width: 48, height: 48, borderRadius: 2.5, color: "#c6f7df", bgcolor: "rgba(198,247,223,.13)" }}>
+                <AutoStoriesRoundedIcon />
+              </Box>
+              <Box>
+                <Chip label="INTERACTIVE LEARNING PATH" size="small" sx={{ mb: 1, color: "#c6f7df", bgcolor: "rgba(198,247,223,.12)", fontWeight: 800, letterSpacing: ".06em" }} />
+                <Typography component="h2" sx={{ fontSize: { xs: "1.2rem", sm: "1.45rem" }, fontWeight: 850, letterSpacing: "-.025em" }}>
+                  Data Structures & Algorithms Academy
+                </Typography>
+                <Typography sx={{ mt: 0.55, maxWidth: 700, color: "rgba(255,255,255,.75)", lineHeight: 1.6 }}>
+                  Explore a guided roadmap and interactive visual lessons for arrays, searching, sorting, trees, graphs, and more.
+                </Typography>
+              </Box>
+            </Stack>
+            <Stack direction="row" alignItems="center" spacing={1} sx={{ flexShrink: 0, color: "#c6f7df", fontWeight: 800 }}>
+              <Typography component="span" sx={{ fontWeight: 800 }}>Open academy</Typography>
+              <ArrowForwardRoundedIcon />
+            </Stack>
+          </Stack>
+        </Paper>
+
         <Box id="course-library" sx={{ mt: { xs: 4, md: 5.5 }, scrollMarginTop: 24 }}>
           <Stack
             direction={{ xs: "column", md: "row" }}
