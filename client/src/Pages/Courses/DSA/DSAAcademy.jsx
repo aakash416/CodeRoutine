@@ -22,6 +22,9 @@ import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import SkipNextRoundedIcon from "@mui/icons-material/SkipNextRounded";
 import TimelineRoundedIcon from "@mui/icons-material/TimelineRounded";
+import PauseRoundedIcon from "@mui/icons-material/PauseRounded";
+import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
+import DSATopicLab from "./DSATopicLab";
 import { Link as RouterLink } from "react-router-dom";
 
 const roadmap = [
@@ -29,18 +32,20 @@ const roadmap = [
   ["02", "Complexity analysis", "Compare how time and space grow as input size changes."],
   ["03", "Arrays", "Explore indexing, contiguous memory, updates, search, and traversal."],
   ["04", "Strings", "Work with characters, substrings, and pattern matching."],
-  ["05", "Searching and sorting", "Build intuition for classic search and sorting strategies."],
-  ["06", "Recursion and backtracking", "Trace recursive calls and explore decision paths."],
-  ["07", "Linked lists", "Follow node references through linked structures."],
-  ["08", "Stacks and queues", "Model ordered access with LIFO and FIFO operations."],
-  ["09", "Hashing", "Understand keys, hash functions, and collision handling."],
-  ["10", "Trees and search trees", "Explore hierarchy, traversal, and ordered lookup."],
-  ["11", "Heaps and priority queues", "Organize values by priority and maintain heap order."],
-  ["12", "Graphs", "Represent relationships and traverse connected networks."],
-  ["13", "Greedy algorithms", "Make locally optimal choices and analyze when they work."],
-  ["14", "Dynamic programming", "Reuse overlapping subproblems through tables and states."],
-  ["15", "Advanced structures and algorithms", "Extend your toolkit with advanced techniques."],
-  ["16", "Interview preparation", "Combine patterns in timed, interview-style practice."],
+  ["05", "Searching", "Use linear and binary search, then reason about their costs."],
+  ["06", "Sorting", "Compare values and watch a sorting algorithm execute."],
+  ["07", "Recursion and backtracking", "Trace recursive calls and explore decision paths."],
+  ["08", "Linked lists", "Follow node references through linked structures."],
+  ["09", "Stacks and queues", "Model ordered access with LIFO and FIFO operations."],
+  ["10", "Hashing", "Understand keys, hash functions, and collision handling."],
+  ["11", "Trees and search trees", "Explore hierarchy, traversal, and ordered lookup."],
+  ["12", "Heaps and priority queues", "Organize values by priority and maintain heap order."],
+  ["13", "Graphs", "Represent relationships and animate graph traversal."],
+  ["14", "Greedy algorithms", "Make locally optimal choices and analyze when they work."],
+  ["15", "Dynamic programming", "Reuse overlapping subproblems through tables and states."],
+  ["16", "Advanced data structures", "See how disjoint sets combine and find groups."],
+  ["17", "Advanced algorithms", "Trace shortest-path decisions across a weighted graph."],
+  ["18", "Interview preparation", "Combine patterns in a guided, interview-style practice flow."],
 ];
 
 const initialValues = [10, 20, 30, 40, 50];
@@ -53,12 +58,29 @@ const DSAAcademy = () => {
   const [status, setStatus] = React.useState(
     "Choose a memory cell or try an operation to see how the array changes."
   );
+  const [isTraversing, setIsTraversing] = React.useState(false);
+  const [selectedStage, setSelectedStage] = React.useState("03");
 
   React.useEffect(() => {
     document.title = "CodeRoutine | DSA Academy";
   }, []);
 
+  React.useEffect(() => {
+    if (!isTraversing || values.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setSelectedIndex((current) => (current + 1) % values.length);
+    }, 750);
+    return () => window.clearInterval(timer);
+  }, [isTraversing, values.length]);
+
+  React.useEffect(() => {
+    if (isTraversing && values.length) {
+      setStatus("Animated traversal is reading index " + selectedIndex + " (value " + values[selectedIndex] + ").");
+    }
+  }, [isTraversing, selectedIndex, values]);
+
   const addValue = () => {
+    setIsTraversing(false);
     if (values.length >= 10) {
       setStatus("This learning visualizer supports up to 10 cells.");
       return;
@@ -75,6 +97,7 @@ const DSAAcademy = () => {
   };
 
   const updateValue = () => {
+    setIsTraversing(false);
     if (selectedIndex < 0 || selectedIndex >= values.length) {
       setStatus("Select a cell before updating a value.");
       return;
@@ -92,6 +115,7 @@ const DSAAcademy = () => {
   };
 
   const removeValue = () => {
+    setIsTraversing(false);
     if (!values.length) {
       setStatus("The array is empty. Add a value to continue.");
       return;
@@ -104,6 +128,7 @@ const DSAAcademy = () => {
   };
 
   const searchValue = () => {
+    setIsTraversing(false);
     if (searchInput.trim() === "" || !Number.isFinite(Number(searchInput))) {
       setStatus("Enter a number to search for.");
       return;
@@ -118,6 +143,7 @@ const DSAAcademy = () => {
   };
 
   const traverseNext = () => {
+    setIsTraversing(false);
     if (!values.length) {
       setStatus("Add a value before stepping through the array.");
       return;
@@ -128,6 +154,7 @@ const DSAAcademy = () => {
   };
 
   const resetArray = () => {
+    setIsTraversing(false);
     setValues(initialValues);
     setSelectedIndex(0);
     setValueInput("");
@@ -136,6 +163,7 @@ const DSAAcademy = () => {
   };
 
   const randomizeArray = () => {
+    setIsTraversing(false);
     const nextValues = Array.from({ length: 5 }, () => Math.floor(Math.random() * 89) + 10);
     setValues(nextValues);
     setSelectedIndex(0);
@@ -249,30 +277,46 @@ const DSAAcademy = () => {
               A path from fundamentals to interviews
             </Typography>
           </Box>
-          <Chip icon={<TimelineRoundedIcon />} label="16 stages" variant="outlined" />
+          <Chip icon={<TimelineRoundedIcon />} label="18 stages" variant="outlined" />
         </Stack>
         <Typography color="text.secondary" sx={{ mb: 2.5, maxWidth: 720, lineHeight: 1.7 }}>
-          Follow a beginner-to-advanced sequence. The array lesson below is interactive now; the roadmap makes the next topics easy to find as the academy grows.
+          Every stage opens an animated example. Use the controls to play, pause, or step through what the algorithm is doing, then return to any topic from the roadmap.
         </Typography>
 
         <Grid container spacing={1.5}>
           {roadmap.map(([number, title, description], index) => {
-            const current = index === 2;
+            const current = number === selectedStage;
             const foundational = index < 2;
             return (
               <Grid item xs={12} sm={6} md={4} key={number}>
                 <Paper
+                  component="button"
+                  type="button"
+                  onClick={() => {
+                    setSelectedStage(number);
+                    document.getElementById(number === "03" ? "array-lab" : "topic-lab")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  aria-label={"Open stage " + number + ": " + title}
                   elevation={0}
                   sx={{
                     display: "flex",
                     alignItems: "flex-start",
                     gap: 1.5,
+                    width: "100%",
                     height: "100%",
                     p: { xs: 1.75, sm: 2 },
+                    textAlign: "left",
+                    color: "text.primary",
+                    font: "inherit",
+                    cursor: "pointer",
                     border: 1,
                     borderColor: current ? "primary.main" : "divider",
                     borderRadius: 3,
                     bgcolor: current ? "action.hover" : "background.paper",
+                    transition: "transform .2s ease, box-shadow .2s ease, border-color .2s ease",
+                    "&:hover": { transform: "translateY(-2px)", borderColor: "primary.main", boxShadow: "0 8px 20px rgba(0,0,0,.08)" },
+                    "&:focus-visible": { outline: "3px solid", outlineColor: "primary.main", outlineOffset: 2 },
+                    "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
                   }}
                 >
                   <Box sx={{ display: "grid", placeItems: "center", flexShrink: 0, width: 38, height: 38, borderRadius: 2, bgcolor: current ? "primary.main" : "action.hover", color: current ? "primary.contrastText" : "text.secondary", fontSize: ".8rem", fontWeight: 850 }}>
@@ -280,11 +324,11 @@ const DSAAcademy = () => {
                   </Box>
                   <Box sx={{ minWidth: 0 }}>
                     <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap>
-                      <Typography component="h3" sx={{ fontWeight: 850, lineHeight: 1.3 }}>{title}</Typography>
-                      {current && <Chip size="small" label="Interactive now" color="primary" />}
-                      {foundational && <Chip size="small" label="Foundation" variant="outlined" />}
+                      <Typography component="span" sx={{ fontWeight: 850, lineHeight: 1.3 }}>{title}</Typography>
+                      {current && <Chip size="small" label="Selected" color="primary" />}
+                      {foundational && !current && <Chip size="small" label="Core" variant="outlined" />}
                     </Stack>
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.55, lineHeight: 1.55 }}>{description}</Typography>
+                    <Typography component="span" variant="body2" color="text.secondary" sx={{ display: "block", mt: 0.55, lineHeight: 1.55 }}>{description}</Typography>
                   </Box>
                 </Paper>
               </Grid>
@@ -405,7 +449,8 @@ const DSAAcademy = () => {
                   </Grid>
                   <Grid item xs={12} sm={6}>
                     <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-                      <Button onClick={traverseNext} startIcon={<SkipNextRoundedIcon />} variant="outlined" disabled={!values.length}>Next traversal step</Button>
+                      <Button onClick={() => { setIsTraversing((current) => !current); setStatus(isTraversing ? "Traversal paused." : "Animated traversal is moving through the array."); }} startIcon={isTraversing ? <PauseRoundedIcon /> : <PlayArrowRoundedIcon />} variant="outlined" disabled={values.length < 2}>{isTraversing ? "Pause" : "Animate traversal"}</Button>
+                      <Button onClick={traverseNext} startIcon={<SkipNextRoundedIcon />} variant="outlined" disabled={!values.length}>Step</Button>
                       <Button onClick={randomizeArray} startIcon={<RefreshRoundedIcon />} variant="text">Randomize</Button>
                     </Stack>
                   </Grid>
@@ -477,6 +522,7 @@ const DSAAcademy = () => {
             </Grid>
           </Grid>
         </Box>
+        <DSATopicLab selectedStage={selectedStage} onSelectStage={setSelectedStage} />
       </Container>
     </Box>
   );
