@@ -1,11 +1,23 @@
 import React from "react";
+import { useSearchParams } from "react-router-dom";
 import { Container, Box, Typography, Grid } from "@mui/material";
 import ConstructionIcon from "@mui/icons-material/Construction";
+import DSAAcademy from "../Pages/Courses/DSA/DSAAcademy";
 
 function UnderConstruction() {
+  const [searchParams] = useSearchParams();
+  const isDsaAcademy = searchParams.get("course") === "dsa";
+
   React.useEffect(() => {
-    document.title = "CodeRoutine | Under Construction";
-  }, []);
+    document.title = isDsaAcademy
+      ? "CodeRoutine | DSA Academy"
+      : "CodeRoutine | Under Construction";
+  }, [isDsaAcademy]);
+
+  if (isDsaAcademy) {
+    return <DSAAcademy />;
+  }
+
   return (
     <React.Fragment>
       <Container maxWidth="lg">
