@@ -19,7 +19,7 @@ import { Badge } from "@mui/material";
 import codeRoutineLogo from "../../assets/logo.png";
 import { ContextStore } from "../../Context/ContextStore";
 import { toast } from "react-toastify";
-import getCuteAvatar from "../../Config/getCuteAvatar";
+import UserAvatar from "../UserAvatar";
 import {
   pages,
   storeSubmenuItems,
@@ -337,12 +337,10 @@ function NavBar() {
 
                 <Tooltip title="Profile">
                   <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                    <Avatar
-                      alt={userData?.userName}
-                      src={
-                        userData?.profilePicture ||
-                        getCuteAvatar(userData?.userName)
-                      }
+                    <UserAvatar
+                      userName={userData?.userName}
+                      src={userData?.profilePicture || userData?.profile?.picture}
+                      size={40}
                     />
                   </IconButton>
                 </Tooltip>
