@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Avatar, Box, Chip, IconButton, Stack, Typography } from "@mui/material";
+import { Box, Chip, IconButton, Stack, Typography } from "@mui/material";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
 import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
-import getCuteAvatar from "../../../Config/getCuteAvatar.js";
+import UserAvatar from "../../../Component/UserAvatar.jsx";
 import PersonalInfoDialog from "./PersonalInfoDialog.jsx";
 import { ContextStore } from "../../../Context/ContextStore.jsx";
 
@@ -52,18 +52,16 @@ const PersonalInformation = ({ userProfile }) => {
 
       <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "flex-end" }} justifyContent="space-between" spacing={1.5}>
         <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "flex-end" }} spacing={{ xs: 1.25, sm: 2 }}>
-          <Avatar
-            src={userProfile?.profile?.picture || getCuteAvatar(userProfile?.userName)}
+          <UserAvatar
+            userName={userProfile?.userName}
+            src={userProfile?.profile?.picture}
             alt={displayName}
+            size={116}
             sx={{
               width: { xs: 88, sm: 104, md: 116 },
               height: { xs: 88, sm: 104, md: 116 },
               mt: { xs: -7, sm: -8 },
-              border: "4px solid",
-              borderColor: "background.paper",
-              bgcolor: "action.hover",
               boxShadow: "0 8px 24px rgba(0,0,0,.16)",
-              flexShrink: 0,
             }}
           />
           <Box sx={{ minWidth: 0, pb: { sm: 0.5 } }}>
