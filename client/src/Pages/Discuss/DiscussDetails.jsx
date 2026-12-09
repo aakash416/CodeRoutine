@@ -5,7 +5,6 @@ import {
   Typography,
   Button,
   Box,
-  Avatar,
   TextField,
   List,
 } from "@mui/material";
@@ -14,7 +13,7 @@ import CommentIcon from "@mui/icons-material/ChatBubble";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import SendIcon from "@mui/icons-material/Send";
-import getCuteAvatar from "../../Config/getCuteAvatar";
+import UserAvatar from "../../Component/UserAvatar";
 import DiscussEdit from "./DiscussEdit";
 import { ContextStore } from "../../Context/ContextStore";
 import Comment from "./Comment";
@@ -106,20 +105,11 @@ const DiscussDetails = () => {
             justifyContent="flex-start"
             gap={1}
           >
-            <Avatar
-              alt={topic?.author?.userName}
-              src={getCuteAvatar(topic?.author?.userName)}
+            <UserAvatar
+              userName={topic?.author?.userName}
+              src={topic?.author?.profile?.picture}
+              size={30}
               onClick={() => navigate(`/profile/${topic?.author?.userName}`)}
-              aria-label="author"
-              sx={{
-                width: 30,
-                height: 30,
-                borderRadius: "50%",
-                cursor: "pointer",
-                "&:hover": {
-                  backgroundColor: "rgba(0,0,0,0.1)",
-                },
-              }}
             />
             <Typography
               variant="body2"
