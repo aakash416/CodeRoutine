@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Avatar from '@mui/material/Avatar';
+import UserAvatar from '../../../Component/UserAvatar';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -19,7 +19,7 @@ const HiringTeamCard = () => {
                 Meet the hiring team
             </Typography>
             <Stack direction="row" alignItems="center" spacing={2}>
-                <Avatar alt="Cynthia Rachel Priyadarshini" src="https://example.com/avatar.jpg" />
+                <UserAvatar userName="Cynthia Rachel Priyadarshini" size={52} />
                 <Stack>
                     <Typography variant="subtitle1">
                         Cynthia Rachel Priyadarshini.A.
