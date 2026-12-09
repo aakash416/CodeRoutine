@@ -164,7 +164,7 @@ function Explore() {
               >
                 <CardActionArea
                   component={RouterLink}
-                  to="/underconstruction"
+                  to={featuredItem.id === 2 ? "/underconstruction?course=dsa" : "/underconstruction"}
                   aria-label={"Explore " + featuredItem.biggerText}
                 >
                   <CardMedia
@@ -353,7 +353,7 @@ function Explore() {
               >
                 <CardActionArea
                   component={RouterLink}
-                  to="/underconstruction"
+                  to={item.id === 2 ? "/underconstruction?course=dsa" : "/underconstruction"}
                   sx={{
                     display: "flex",
                     flexDirection: "column",
