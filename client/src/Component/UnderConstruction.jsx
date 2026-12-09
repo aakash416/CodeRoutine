@@ -1,8 +1,7 @@
 import React from "react";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { Container, Box, Typography, Grid } from "@mui/material";
 import ConstructionIcon from "@mui/icons-material/Construction";
-import DSAAcademy from "../Pages/Courses/DSA/DSAAcademy";
 
 function UnderConstruction() {
   const [searchParams] = useSearchParams();
@@ -15,7 +14,7 @@ function UnderConstruction() {
   }, [isDsaAcademy]);
 
   if (isDsaAcademy) {
-    return <DSAAcademy />;
+    return <Navigate to="/courses/data-structures-and-algorithms" replace />;
   }
 
   return (
