@@ -25,6 +25,7 @@ import DiscussDetails from "../Pages/Discuss/DiscussDetails";
 import Assessment from "../Pages/Interview/Assessment/Assessment";
 import InterviewOnline from "../Pages/Interview/InterviewOnline";
 import CoursesPage from "../Pages/Courses/CoursesPage";
+import DSAAcademy from "../Pages/Courses/DSA/DSAAcademy";
 import CreateCourse from "../Pages/Courses/CreateCourse";
 import CourseDetailPage from "../Pages/Courses/CourseDetailPage";
 import ProgressPage from "../Pages/Courses/ProgressPage";
@@ -88,6 +89,7 @@ const AppRoutes = () => {
       <Route path="/interview/assessment" element={<Assessment />} />
       <Route path="/interview/onlineinterview" element={<InterviewOnline />} />
       <Route path="/courses" element={<CoursesPage />} />
+      <Route path="/courses/data-structures-and-algorithms" element={<DSAAcademy />} />
       <Route path="/courses/add" element={<CreateCourse />} />
       <Route path="/courses/:id" element={<CourseDetailPage />} />
       <Route

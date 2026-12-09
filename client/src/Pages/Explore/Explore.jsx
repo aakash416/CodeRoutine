@@ -164,7 +164,7 @@ function Explore() {
               >
                 <CardActionArea
                   component={RouterLink}
-                  to={featuredItem.id === 2 ? "/underconstruction?course=dsa" : "/underconstruction"}
+                  to={featuredItem.id === 2 ? "/courses/data-structures-and-algorithms" : "/underconstruction"}
                   aria-label={"Explore " + featuredItem.biggerText}
                 >
                   <CardMedia
@@ -353,7 +353,7 @@ function Explore() {
               >
                 <CardActionArea
                   component={RouterLink}
-                  to={item.id === 2 ? "/underconstruction?course=dsa" : "/underconstruction"}
+                  to={item.id === 2 ? "/courses/data-structures-and-algorithms" : "/underconstruction"}
                   sx={{
                     display: "flex",
                     flexDirection: "column",
