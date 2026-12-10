@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -59,12 +59,23 @@ const Problem = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [fontSize, setFontSize] = useState(14);
 
+  const runTokenRef = useRef(0);
+
+  useEffect(() => () => {
+    runTokenRef.current += 1;
+  }, []);
+
+  useEffect(() => {
+    runTokenRef.current += 1;
+    setIsRunning(false);
+    dispatch(fetchProblemById(id));
+  }, [dispatch, id]);
+
   useEffect(() => {
     document.title = problem?.title
       ? "CodeRoutine | " + problem.title
       : "CodeRoutine | Problem workspace";
-    dispatch(fetchProblemById(id));
-  }, [dispatch, id]);
+  }, [problem?.title]);
 
   const starterCode = useMemo(() => {
     const template = String(problem?.codeTemplate ?? "").trim();
@@ -73,6 +84,8 @@ const Problem = () => {
 
   useEffect(() => {
     if (!problem?._id) return;
+    runTokenRef.current += 1;
+    setIsRunning(false);
     setCode(starterCode);
     setCustomCases([]);
     setCaseInputs({});
@@ -127,6 +140,8 @@ const Problem = () => {
 
   const handleRun = async () => {
     if (!activeCase || isRunning) return;
+    const runToken = runTokenRef.current + 1;
+    runTokenRef.current = runToken;
     setIsRunning(true);
     setResults((current) => ({
       ...current,
@@ -136,6 +151,7 @@ const Problem = () => {
     const startedAt = performance.now();
     try {
       const execution = await runJavaScriptSandbox(code, activeInput);
+      if (runTokenRef.current !== runToken) return;
       const expected = String(activeExpected ?? "");
       const hasExpected = expected.trim().length > 0;
       const passed =
@@ -161,6 +177,7 @@ const Problem = () => {
       }));
       if (!isDesktop) setMobilePane("tests");
     } catch (runError) {
+      if (runTokenRef.current !== runToken) return;
       setResults((current) => ({
         ...current,
         [activeCase.id]: {
@@ -171,16 +188,20 @@ const Problem = () => {
       }));
       if (!isDesktop) setMobilePane("tests");
     } finally {
-      setIsRunning(false);
+      if (runTokenRef.current === runToken) setIsRunning(false);
     }
   };
 
   const handleResetCode = () => {
+    runTokenRef.current += 1;
+    setIsRunning(false);
     setCode(starterCode);
     setResults({});
   };
 
   const handleResetWorkspace = () => {
+    runTokenRef.current += 1;
+    setIsRunning(false);
     setCustomCases([]);
     setCaseInputs({});
     setCaseOutputs({});
@@ -273,15 +294,15 @@ const Problem = () => {
                 alignSelf: "flex-start",
                 px: 0,
                 minWidth: "auto",
-                color: "#56647a",
-                "&:hover": { bgcolor: "transparent", color: "#2456d7" },
+                color: "text.secondary",
+                "&:hover": { bgcolor: "transparent", color: "primary.main" },
               }}
             >
               Problems
             </Button>
             <Typography
               aria-hidden="true"
-              sx={{ display: { xs: "none", sm: "block" }, color: "#bdc5d2" }}
+              sx={{ display: { xs: "none", sm: "block" }, color: "text.disabled" }}
             >
               /
             </Typography>
@@ -290,7 +311,7 @@ const Problem = () => {
                 variant="overline"
                 sx={{
                   display: { xs: "none", sm: "block" },
-                  color: "#75839a",
+                  color: "text.secondary",
                   lineHeight: 1.2,
                   fontWeight: 800,
                   letterSpacing: ".12em",
@@ -307,7 +328,7 @@ const Problem = () => {
                   fontWeight: 800,
                   lineHeight: 1.25,
                   letterSpacing: "-.025em",
-                  color: "#172a46",
+                  color: "text.primary",
                 }}
               >
                 {problem?.title || (loading ? "Loading problem…" : "Problem")}
@@ -329,16 +350,16 @@ const Problem = () => {
                   fontWeight: 750,
                   color:
                     problem.difficulty === "Easy"
-                      ? "#147d50"
+                      ? "success.contrastText"
                       : problem.difficulty === "Hard"
-                        ? "#bb3651"
-                        : "#9b6400",
+                        ? "error.contrastText"
+                        : "warning.contrastText",
                   bgcolor:
                     problem.difficulty === "Easy"
-                      ? "#e4f7ed"
+                      ? "success.main"
                       : problem.difficulty === "Hard"
-                        ? "#fdecef"
-                        : "#fff4d9",
+                        ? "error.main"
+                        : "warning.main",
                 }}
               />
             )}
@@ -350,9 +371,9 @@ const Problem = () => {
                   size="small"
                   variant="outlined"
                   sx={{
-                    borderColor: "#dce3ed",
-                    color: "#59677d",
-                    bgcolor: "rgba(255,255,255,.75)",
+                    borderColor: "divider",
+                    color: "text.secondary",
+                    bgcolor: "background.paper",
                   }}
                 />
               ))}
@@ -367,8 +388,8 @@ const Problem = () => {
               px: 1.5,
               py: 1,
               borderRadius: 2,
-              bgcolor: "#fff7e4",
-              color: "#815b0b",
+              bgcolor: "warning.light",
+              color: "warning.contrastText",
               fontSize: ".82rem",
             }}
           >
@@ -388,7 +409,8 @@ const Problem = () => {
               mb: 1.5,
               minHeight: 46,
               bgcolor: "background.paper",
-              border: "1px solid #e3e8f0",
+              border: 1,
+              borderColor: "divider",
               borderRadius: 2.5,
               "& .MuiTab-root": {
                 minHeight: 46,
@@ -442,7 +464,8 @@ const Problem = () => {
                   minWidth: 0,
                   height: "100%",
                   overflow: "auto",
-                  border: "1px solid #e0e6ef",
+                  border: 1,
+                  borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
                   boxShadow: "0 8px 28px rgba(25,42,70,.05)",
@@ -459,9 +482,10 @@ const Problem = () => {
                   minWidth: 0,
                   height: "100%",
                   overflow: "hidden",
-                  border: "1px solid #25364f",
+                  border: 1,
+                  borderColor: "divider",
                   borderRadius: 3,
-                  bgcolor: "#101a2b",
+                  bgcolor: "background.paper",
                   boxShadow: "0 8px 28px rgba(25,42,70,.08)",
                 }}
               >
@@ -473,9 +497,10 @@ const Problem = () => {
               sx={{
                 height: "100%",
                 overflow: "hidden",
-                border: "1px solid #e0e6ef",
+                border: 1,
+                borderColor: "divider",
                 borderRadius: 3,
-                bgcolor: mobilePane === "description" ? "white" : "#101a2b",
+                bgcolor: "background.paper",
                 boxShadow: "0 8px 28px rgba(25,42,70,.05)",
               }}
             >
