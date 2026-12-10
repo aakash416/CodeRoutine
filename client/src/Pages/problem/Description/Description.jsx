@@ -23,17 +23,17 @@ const ExampleBlock = ({ testCase, index }) => (
     sx={{
       mt: 1.5,
       overflow: "hidden",
-      border: "1px solid #e4e9f1",
+      border: 1, borderColor: "divider",
       borderRadius: 2.5,
-      bgcolor: "#f8faff",
+      bgcolor: "background.paper",
     }}
   >
     <Box
       sx={{
         px: 1.75,
         py: 1,
-        borderBottom: "1px solid #e7ebf2",
-        color: "#526078",
+        borderBottom: 1, borderColor: "divider",
+        color: "text.secondary",
         fontSize: ".78rem",
         fontWeight: 750,
       }}
@@ -49,7 +49,7 @@ const ExampleBlock = ({ testCase, index }) => (
       }}
     >
       <Box sx={{ minWidth: 0 }}>
-        <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 700 }}>
+        <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
           INPUT
         </Typography>
         <Box
@@ -61,14 +61,14 @@ const ExampleBlock = ({ testCase, index }) => (
             overflowWrap: "anywhere",
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
             fontSize: ".82rem",
-            color: "#25364f",
+            color: "text.primary",
           }}
         >
           {testCase?.input || "—"}
         </Box>
       </Box>
       <Box sx={{ minWidth: 0 }}>
-        <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 700 }}>
+        <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
           OUTPUT
         </Typography>
         <Box
@@ -80,7 +80,7 @@ const ExampleBlock = ({ testCase, index }) => (
             overflowWrap: "anywhere",
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
             fontSize: ".82rem",
-            color: "#147d50",
+            color: "success.main",
           }}
         >
           {testCase?.output || "—"}
@@ -91,7 +91,7 @@ const ExampleBlock = ({ testCase, index }) => (
           variant="body2"
           sx={{
             gridColumn: "1 / -1",
-            color: "#63718a",
+            color: "text.secondary",
             lineHeight: 1.7,
             whiteSpace: "pre-line",
           }}
@@ -128,7 +128,7 @@ const Description = ({ isLoading, error, problem }) => {
 
   if (error && !problem) {
     return (
-      <Box role="alert" sx={{ p: 3, color: "#a12e42" }}>
+      <Box role="alert" sx={{ p: 3, color: "error.main" }}>
         <Typography sx={{ fontWeight: 750 }}>Problem unavailable</Typography>
         <Typography variant="body2" sx={{ mt: 0.5 }}>
           {typeof error === "string" ? error : error?.message}
@@ -143,7 +143,7 @@ const Description = ({ isLoading, error, problem }) => {
       aria-labelledby="problem-statement-title"
       sx={{
         p: { xs: 2.25, sm: 3, lg: 3.5 },
-        color: "#1d2d45",
+        color: "text.primary",
       }}
     >
       <Stack
@@ -155,7 +155,7 @@ const Description = ({ isLoading, error, problem }) => {
       >
         <Typography
           variant="overline"
-          sx={{ color: "#738198", fontWeight: 800, letterSpacing: ".13em" }}
+          sx={{ color: "text.secondary", fontWeight: 800, letterSpacing: ".13em" }}
         >
           PROBLEM STATEMENT
         </Typography>
@@ -167,9 +167,9 @@ const Description = ({ isLoading, error, problem }) => {
               label={problem.timeLimit + " ms"}
               variant="outlined"
               sx={{
-                color: "#63718a",
-                borderColor: "#e1e6ee",
-                "& .MuiChip-icon": { color: "#8290a5" },
+                color: "text.secondary",
+                borderColor: "divider",
+                "& .MuiChip-icon": { color: "text.secondary" },
               }}
             />
           )}
@@ -180,9 +180,9 @@ const Description = ({ isLoading, error, problem }) => {
               label={problem.memoryLimit + " MB"}
               variant="outlined"
               sx={{
-                color: "#63718a",
-                borderColor: "#e1e6ee",
-                "& .MuiChip-icon": { color: "#8290a5" },
+                color: "text.secondary",
+                borderColor: "divider",
+                "& .MuiChip-icon": { color: "text.secondary" },
               }}
             />
           )}
@@ -206,7 +206,7 @@ const Description = ({ isLoading, error, problem }) => {
         component="div"
         sx={{
           mt: 2,
-          color: "#42516a",
+          color: "text.secondary",
           lineHeight: 1.8,
           fontSize: ".96rem",
           whiteSpace: "pre-line",
@@ -226,26 +226,26 @@ const Description = ({ isLoading, error, problem }) => {
             gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
             gap: 2,
             borderRadius: 2.5,
-            bgcolor: "#f5f7fb",
-            border: "1px solid #e6ebf2",
+            bgcolor: "action.hover",
+            border: 1, borderColor: "divider",
           }}
         >
           {problem?.inputFormat && (
             <Box>
-              <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 800 }}>
+              <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 800 }}>
                 INPUT FORMAT
               </Typography>
-              <Typography variant="body2" sx={{ mt: 0.4, color: "#42516a", lineHeight: 1.65 }}>
+              <Typography variant="body2" sx={{ mt: 0.4, color: "text.secondary", lineHeight: 1.65 }}>
                 {problem.inputFormat}
               </Typography>
             </Box>
           )}
           {problem?.outputFormat && (
             <Box>
-              <Typography variant="caption" sx={{ color: "#75839a", fontWeight: 800 }}>
+              <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 800 }}>
                 OUTPUT FORMAT
               </Typography>
-              <Typography variant="body2" sx={{ mt: 0.4, color: "#42516a", lineHeight: 1.65 }}>
+              <Typography variant="body2" sx={{ mt: 0.4, color: "text.secondary", lineHeight: 1.65 }}>
                 {problem.outputFormat}
               </Typography>
             </Box>
@@ -285,7 +285,7 @@ const Description = ({ isLoading, error, problem }) => {
               mt: 1,
               mb: 0,
               pl: 2.5,
-              color: "#526078",
+              color: "text.secondary",
               "& li": { mb: 0.7, lineHeight: 1.65 },
             }}
           >
