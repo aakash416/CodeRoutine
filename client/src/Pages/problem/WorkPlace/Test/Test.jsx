@@ -16,6 +16,7 @@ import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import ScienceRoundedIcon from "@mui/icons-material/ScienceRounded";
+import { useTheme } from "@mui/material/styles";
 
 const Test = ({
   sampleCases = [],
@@ -32,6 +33,43 @@ const Test = ({
   isRunning,
   onResetWorkspace,
 }) => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
+  const colors = isDark
+    ? {
+        panel: "#111c2e",
+        toolbar: "#17253a",
+        text: "#e8edf6",
+        muted: "#91a0b5",
+        subtle: "#71829b",
+        border: "rgba(255,255,255,.1)",
+        input: "#0c1524",
+        inputBorder: "rgba(255,255,255,.14)",
+        inputHover: "rgba(255,255,255,.28)",
+        inactiveChip: "#9eacc1",
+        activeChip: "#315d9e",
+        outputText: "#d5deed",
+        passedText: "#83ddb0",
+        errorBg: "rgba(255,90,110,.1)",
+        errorText: "#ff9aa9",
+      }
+    : {
+        panel: "#f8fafc",
+        toolbar: "#edf2f8",
+        text: "#24364e",
+        muted: "#59677d",
+        subtle: "#738198",
+        border: "rgba(25,42,70,.14)",
+        input: "#ffffff",
+        inputBorder: "rgba(25,42,70,.18)",
+        inputHover: "rgba(25,42,70,.34)",
+        inactiveChip: "#59677d",
+        activeChip: theme.palette.primary.contrastText,
+        outputText: theme.palette.text.primary,
+        passedText: theme.palette.success.dark,
+        errorBg: theme.palette.error.light,
+        errorText: theme.palette.error.dark,
+      };
   const allCases = [
     ...sampleCases,
     ...customCases.map((testCase, index) => ({
@@ -51,8 +89,8 @@ const Test = ({
         flexDirection: "column",
         height: "100%",
         minHeight: 0,
-        bgcolor: "#111c2e",
-        color: "#e8edf6",
+        bgcolor: colors.panel,
+        color: colors.text,
       }}
     >
       <Stack
@@ -63,12 +101,12 @@ const Test = ({
         sx={{
           px: { xs: 1.5, sm: 2 },
           py: 1.2,
-          borderBottom: "1px solid rgba(255,255,255,.08)",
-          bgcolor: "#17253a",
+          borderBottom: "1px solid " + colors.border,
+          bgcolor: colors.toolbar,
         }}
       >
         <Stack direction="row" alignItems="center" spacing={1}>
-          <ScienceRoundedIcon sx={{ color: "#8fb4ff", fontSize: 19 }} />
+          <ScienceRoundedIcon sx={{ color: theme.palette.primary.main, fontSize: 19 }} />
           <Typography variant="body2" sx={{ fontWeight: 750 }}>
             Test cases
           </Typography>
@@ -78,8 +116,8 @@ const Test = ({
             sx={{
               height: 22,
               minWidth: 25,
-              color: "#b9c8de",
-              bgcolor: "rgba(255,255,255,.08)",
+              color: colors.muted,
+              bgcolor: isDark ? "rgba(255,255,255,.08)" : "action.hover",
               fontSize: ".7rem",
             }}
           />
@@ -89,7 +127,7 @@ const Test = ({
             size="small"
             startIcon={<AddRoundedIcon />}
             onClick={onAddCase}
-            sx={{ color: "#b9c8de", textTransform: "none" }}
+            sx={{ color: colors.muted, textTransform: "none" }}
           >
             Add case
           </Button>
@@ -98,7 +136,7 @@ const Test = ({
               size="small"
               aria-label="Reset custom cases and results"
               onClick={onResetWorkspace}
-              sx={{ color: "#8c9bb1" }}
+              sx={{ color: colors.subtle }}
             >
               <CloseRoundedIcon fontSize="small" />
             </IconButton>
@@ -111,7 +149,7 @@ const Test = ({
         spacing={1}
         useFlexGap
         flexWrap="wrap"
-        sx={{ px: 2, py: 1.25, borderBottom: "1px solid rgba(255,255,255,.06)" }}
+        sx={{ px: 2, py: 1.25, borderBottom: "1px solid " + colors.border }}
       >
         {allCases.map((testCase) => (
           <Chip
@@ -121,11 +159,11 @@ const Test = ({
             onClick={() => onSelectCase(testCase.id)}
             variant={activeCase?.id === testCase.id ? "filled" : "outlined"}
             sx={{
-              color: activeCase?.id === testCase.id ? "white" : "#9eacc1",
+              color: activeCase?.id === testCase.id ? theme.palette.primary.contrastText : colors.inactiveChip,
               bgcolor:
-                activeCase?.id === testCase.id ? "#315d9e" : "transparent",
-              borderColor: "rgba(255,255,255,.14)",
-              "&:hover": { bgcolor: "rgba(79,132,222,.22)" },
+                activeCase?.id === testCase.id ? theme.palette.primary.main : "transparent",
+              borderColor: colors.border,
+              "&:hover": { bgcolor: isDark ? "rgba(79,132,222,.22)" : "action.hover" },
             }}
           />
         ))}
@@ -143,13 +181,13 @@ const Test = ({
         >
           <Box>
             <Typography sx={{ fontWeight: 700 }}>No test cases yet</Typography>
-            <Typography variant="body2" sx={{ mt: 0.5, color: "#91a0b5" }}>
+            <Typography variant="body2" sx={{ mt: 0.5, color: colors.muted }}>
               Add a custom case or use the problem examples.
             </Typography>
             <Button
               onClick={onAddCase}
               startIcon={<AddRoundedIcon />}
-              sx={{ mt: 1.5, color: "#9fc0ff", textTransform: "none" }}
+              sx={{ mt: 1.5, color: theme.palette.primary.main, textTransform: "none" }}
             >
               Add a test case
             </Button>
@@ -173,17 +211,17 @@ const Test = ({
               placeholder="Enter input for this test case"
               InputProps={{
                 sx: {
-                  color: "#e4ebf5",
-                  bgcolor: "#0c1524",
+                  color: colors.text,
+                  bgcolor: colors.input,
                   alignItems: "flex-start",
                   fontFamily:
                     "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
                   fontSize: ".85rem",
-                  "& fieldset": { borderColor: "rgba(255,255,255,.14)" },
-                  "&:hover fieldset": { borderColor: "rgba(255,255,255,.28)" },
+                  "& fieldset": { borderColor: colors.border },
+                  "&:hover fieldset": { borderColor: colors.inputHover },
                 },
               }}
-              InputLabelProps={{ sx: { color: "#91a0b5" } }}
+              InputLabelProps={{ sx: { color: colors.muted } }}
             />
             <TextField
               label={activeCase.isCustom ? "Expected output (optional)" : "Expected output"}
@@ -196,16 +234,16 @@ const Test = ({
               InputProps={{
                 readOnly: !activeCase.isCustom,
                 sx: {
-                  color: "#e4ebf5",
-                  bgcolor: "#0c1524",
+                  color: colors.text,
+                  bgcolor: colors.input,
                   alignItems: "flex-start",
                   fontFamily:
                     "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
                   fontSize: ".85rem",
-                  "& fieldset": { borderColor: "rgba(255,255,255,.14)" },
+                  "& fieldset": { borderColor: colors.border },
                 },
               }}
-              InputLabelProps={{ sx: { color: "#91a0b5" } }}
+              InputLabelProps={{ sx: { color: colors.muted } }}
             />
           </Stack>
 
@@ -216,7 +254,7 @@ const Test = ({
             spacing={1.25}
             sx={{ mt: 1.5 }}
           >
-            <Typography variant="caption" sx={{ color: "#8292aa", lineHeight: 1.5 }}>
+            <Typography variant="caption" sx={{ color: colors.subtle, lineHeight: 1.5 }}>
               {activeCase.isCustom
                 ? "Custom cases stay in this browser session."
                 : "Sample cases come from the problem statement."}
@@ -228,17 +266,17 @@ const Test = ({
               startIcon={<PlayArrowRoundedIcon />}
               sx={{
                 alignSelf: { xs: "stretch", sm: "center" },
-                bgcolor: "#4c86f7",
+                bgcolor: "primary.main",
                 fontWeight: 750,
                 textTransform: "none",
-                "&:hover": { bgcolor: "#3972e4" },
+                "&:hover": { bgcolor: "primary.dark" },
               }}
             >
               {isRunning ? "Running…" : "Run this case"}
             </Button>
           </Stack>
 
-          <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,.1)" }} />
+          <Divider sx={{ my: 2, borderColor: colors.border }} />
 
           <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 750 }}>
@@ -281,13 +319,13 @@ const Test = ({
               <Chip
                 label="Running"
                 size="small"
-                sx={{ height: 23, color: "#d9e5f7", bgcolor: "#315d9e" }}
+                sx={{ height: 23, color: theme.palette.primary.contrastText, bgcolor: "primary.main" }}
               />
             )}
           </Stack>
 
           {result?.status === "running" ? (
-            <Typography variant="body2" sx={{ color: "#91a0b5" }}>
+            <Typography variant="body2" sx={{ color: colors.muted }}>
               Running in the browser sandbox…
             </Typography>
           ) : result?.error ? (
@@ -297,8 +335,8 @@ const Test = ({
               sx={{
                 p: 1.5,
                 borderRadius: 2,
-                bgcolor: "rgba(255,90,110,.1)",
-                color: "#ff9aa9",
+                bgcolor: colors.errorBg,
+                color: colors.errorText,
                 whiteSpace: "pre-wrap",
                 overflowWrap: "anywhere",
                 fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -313,8 +351,8 @@ const Test = ({
               sx={{
                 p: 1.5,
                 borderRadius: 2,
-                bgcolor: "#0c1524",
-                color: result.status === "passed" ? "#83ddb0" : "#d5deed",
+                bgcolor: colors.input,
+                color: result.status === "passed" ? colors.passedText : colors.outputText,
                 whiteSpace: "pre-wrap",
                 overflowWrap: "anywhere",
                 fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -324,18 +362,18 @@ const Test = ({
               {result.output || "(No output)"}
             </Paper>
           ) : (
-            <Typography variant="body2" sx={{ color: "#8292aa" }}>
+            <Typography variant="body2" sx={{ color: colors.subtle }}>
               Run the selected case to see the output here.
             </Typography>
           )}
 
           {result?.status === "failed" && (
-            <Typography variant="caption" sx={{ display: "block", mt: 1, color: "#91a0b5" }}>
+            <Typography variant="caption" sx={{ display: "block", mt: 1, color: colors.muted }}>
               Expected: {result.expected || "(empty)"}
             </Typography>
           )}
           {result?.duration !== undefined && (
-            <Typography variant="caption" sx={{ display: "block", mt: 1, color: "#71829b" }}>
+            <Typography variant="caption" sx={{ display: "block", mt: 1, color: colors.subtle }}>
               Finished in {result.duration} ms
             </Typography>
           )}
