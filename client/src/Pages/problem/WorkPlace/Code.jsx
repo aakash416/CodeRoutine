@@ -17,6 +17,7 @@ import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import TextDecreaseRoundedIcon from "@mui/icons-material/TextDecreaseRounded";
 import TextIncreaseRoundedIcon from "@mui/icons-material/TextIncreaseRounded";
 import { vscodeDark } from "@uiw/codemirror-theme-vscode";
+import { useTheme } from "@mui/material/styles";
 
 const Code = ({
   code,
@@ -29,6 +30,33 @@ const Code = ({
   problem,
 }) => {
   const [copied, setCopied] = useState(false);
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
+  const colors = isDark
+    ? {
+        surface: "#101a2b",
+        toolbar: "#17253a",
+        text: "#e8edf6",
+        muted: "#a8b5c9",
+        subtle: "#71829b",
+        accent: "#8fb4ff",
+        chipText: "#c8d8f4",
+        chipBg: "rgba(122,162,247,.13)",
+        border: "rgba(255,255,255,.08)",
+        controlBorder: "rgba(255,255,255,.18)",
+      }
+    : {
+        surface: "#f8fafc",
+        toolbar: "#edf2f8",
+        text: "#24364e",
+        muted: "#59677d",
+        subtle: "#738198",
+        accent: "#2456d7",
+        chipText: "#42516a",
+        chipBg: "#e7eef9",
+        border: "rgba(25,42,70,.12)",
+        controlBorder: "rgba(25,42,70,.2)",
+      };
 
   const handleCopy = async () => {
     try {
@@ -49,8 +77,8 @@ const Code = ({
         flexDirection: "column",
         height: "100%",
         minHeight: 0,
-        bgcolor: "#101a2b",
-        color: "#e8edf6",
+        bgcolor: colors.surface,
+        color: colors.text,
       }}
     >
       <Stack
@@ -62,12 +90,12 @@ const Code = ({
           px: { xs: 1.25, sm: 1.75 },
           py: 1,
           minHeight: { sm: 54 },
-          bgcolor: "#17253a",
-          borderBottom: "1px solid rgba(255,255,255,.08)",
+          bgcolor: colors.toolbar,
+          borderBottom: "1px solid " + colors.border,
         }}
       >
         <Stack direction="row" alignItems="center" spacing={1}>
-          <CodeRoundedIcon sx={{ color: "#8fb4ff", fontSize: 19 }} />
+          <CodeRoundedIcon sx={{ color: colors.accent, fontSize: 19 }} />
           <Typography variant="body2" sx={{ fontWeight: 750 }}>
             Solution
           </Typography>
@@ -76,9 +104,9 @@ const Code = ({
             label="JavaScript"
             sx={{
               height: 23,
-              color: "#c8d8f4",
-              bgcolor: "rgba(122,162,247,.13)",
-              border: "1px solid rgba(122,162,247,.2)",
+              color: colors.chipText,
+              bgcolor: colors.chipBg,
+              border: "1px solid " + colors.controlBorder,
               fontSize: ".7rem",
             }}
           />
@@ -97,7 +125,7 @@ const Code = ({
                 aria-label="Decrease editor text size"
                 disabled={fontSize <= 12}
                 onClick={() => onFontSizeChange((size) => Math.max(12, size - 1))}
-                sx={{ color: "#a8b5c9" }}
+                sx={{ color: colors.muted }}
               >
                 <TextDecreaseRoundedIcon fontSize="small" />
               </IconButton>
@@ -110,7 +138,7 @@ const Code = ({
                 aria-label="Increase editor text size"
                 disabled={fontSize >= 20}
                 onClick={() => onFontSizeChange((size) => Math.min(20, size + 1))}
-                sx={{ color: "#a8b5c9" }}
+                sx={{ color: colors.muted }}
               >
                 <TextIncreaseRoundedIcon fontSize="small" />
               </IconButton>
@@ -121,7 +149,7 @@ const Code = ({
               size="small"
               aria-label="Copy code"
               onClick={handleCopy}
-              sx={{ color: copied ? "#77d7a2" : "#a8b5c9" }}
+              sx={{ color: copied ? "success.main" : colors.muted }}
             >
               <ContentCopyRoundedIcon fontSize="small" />
             </IconButton>
@@ -134,10 +162,10 @@ const Code = ({
             sx={{
               minHeight: 34,
               px: 1,
-              color: "#c8d8f4",
-              borderColor: "rgba(255,255,255,.18)",
+              color: colors.chipText,
+              borderColor: colors.controlBorder,
               textTransform: "none",
-              "&:hover": { borderColor: "rgba(255,255,255,.45)" },
+              "&:hover": { borderColor: isDark ? "rgba(255,255,255,.45)" : "primary.main" },
             }}
           >
             Reset
@@ -151,11 +179,11 @@ const Code = ({
             sx={{
               minHeight: 34,
               px: 1.5,
-              bgcolor: "#4c86f7",
-              color: "white",
+              bgcolor: "primary.main",
+              color: "primary.contrastText",
               fontWeight: 750,
               textTransform: "none",
-              "&:hover": { bgcolor: "#3972e4" },
+              "&:hover": { bgcolor: "primary.dark" },
             }}
           >
             {isRunning ? "Running…" : "Run"}
@@ -179,14 +207,14 @@ const Code = ({
               "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           },
           "& .cm-gutters": {
-            borderRight: "1px solid rgba(255,255,255,.08)",
+            borderRight: "1px solid " + colors.border,
           },
         }}
       >
         <CodeMirror
           value={code}
           height="100%"
-          theme={vscodeDark}
+          theme={isDark ? vscodeDark : "light"}
           extensions={[javascript()]}
           onChange={onCodeChange}
           basicSetup={{
@@ -207,14 +235,14 @@ const Code = ({
         sx={{
           px: 1.75,
           py: 0.8,
-          borderTop: "1px solid rgba(255,255,255,.08)",
-          bgcolor: "#17253a",
+          borderTop: "1px solid " + colors.border,
+          bgcolor: colors.toolbar,
         }}
       >
-        <Typography variant="caption" sx={{ color: "#99a9c0" }}>
+        <Typography variant="caption" sx={{ color: colors.muted }}>
           Run checks the selected sample in an isolated browser sandbox.
         </Typography>
-        <Typography variant="caption" sx={{ color: "#71829b", flexShrink: 0 }}>
+        <Typography variant="caption" sx={{ color: colors.subtle, flexShrink: 0 }}>
           {code.length} chars
         </Typography>
       </Stack>
